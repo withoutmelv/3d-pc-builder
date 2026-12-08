@@ -1,0 +1,1598 @@
+[
+  {
+    "category": "case",
+    "sku": "lianli-lancool-216",
+    "name": "Lian Li LANCOOL 216",
+    "interactive": true,
+    "model": {
+      "path": "case/lianli-lancool-216/model.glb",
+      "bytes": 4599596,
+      "sha256": "3f95b3a9a2d8846f31e8945079a7bc91e67a371602b5b76818148803e0e79fbd",
+      "source": "final-assets/models/low/01_PC核心部件/01_机箱_PCCase/PCCase__Lian_Li_LANCOOL_216_EATX_Mid_Tower_Black_Tempered_Glass_Side_Pan__676a1bbbf8064d997f462ac5__主体__low.glb",
+      "sourceHash": "676a1bbbf8064d997f462ac5"
+    },
+    "baked": true,
+    "anchors": {
+      "dimensionsMm": [
+        235,
+        491.5,
+        480.9
+      ],
+      "halfW": 117.5,
+      "halfH": 245.75,
+      "rigPosition": [
+        0,
+        247,
+        -117
+      ],
+      "boardMount": {
+        "x": -93.6,
+        "y": 36.9,
+        "z": -38.4
+      },
+      "boardThicknessHalf": 2.3,
+      "boardInstalledWorld": [
+        -93.6,
+        285.4,
+        -77.8
+      ],
+      "psuMount": {
+        "x": -141.7,
+        "y": 43.7,
+        "z": 180.3
+      },
+      "psuRearX": -231.7,
+      "psuScrewCoords": [
+        [
+          50,
+          143
+        ],
+        [
+          188,
+          143
+        ],
+        [
+          50,
+          216
+        ],
+        [
+          188,
+          216
+        ]
+      ],
+      "frontFans": [
+        {
+          "x": 187.5,
+          "y": 117.5,
+          "z": 67
+        },
+        {
+          "x": 187.5,
+          "y": 117.5,
+          "z": -113
+        }
+      ],
+      "rearFan": {
+        "x": -217.8,
+        "y": 157.6,
+        "z": -129.4
+      },
+      "topFans": [
+        {
+          "x": -137.1,
+          "y": 142.4,
+          "z": -222.3
+        },
+        {
+          "x": -17.1,
+          "y": 142.4,
+          "z": -222.3
+        },
+        {
+          "x": 102.9,
+          "y": 142.4,
+          "z": -222.3
+        }
+      ],
+      "aioRadiator": {
+        "x": -17.1,
+        "y": 142.4,
+        "z": -226
+      },
+      "slotCoverGroups": [
+        {
+          "names": [
+            "case_Slot_Cover_2",
+            "case_Slot_Cover_3"
+          ],
+          "screwZ": 9.1,
+          "screwX": -222,
+          "screwY": 149.4
+        },
+        {
+          "names": [
+            "case_Slot_Cover_4"
+          ],
+          "screwZ": 36.8,
+          "screwX": -222,
+          "screwY": 149.4
+        }
+      ],
+      "panelPivot": {
+        "x": 0,
+        "y": 236.5,
+        "z": -55
+      },
+      "glassRearX": -232.3,
+      "powerButton": [
+        195,
+        190,
+        -245.2
+      ]
+    }
+  },
+  {
+    "category": "motherboard",
+    "sku": "asus-rog-strix-b850f",
+    "name": "ASUS ROG STRIX B850-F GAMING WIFI",
+    "interactive": true,
+    "model": {
+      "path": "motherboard/asus-rog-strix-b850f/model.glb",
+      "bytes": 2484388,
+      "sha256": "7ce0b724f68d0737adc562a534b6d7ea46d97a1580f350d78725210acf13f2ef",
+      "source": "final-assets/models/low/01_PC核心部件/03_主板_Motherboard/Motherboard__ASUS_ROG_STRIX_B850-F_GAMING_WIFI__67b67021be516afe5c60bf60__主体__low.glb",
+      "sourceHash": "67b67021be516afe5c60bf60"
+    },
+    "baked": true,
+    "anchors": {
+      "formFactor": "ATX",
+      "cpu": [
+        7,
+        4.6,
+        -62
+      ],
+      "cpuTopY": 8.51,
+      "socketCoverPivot": [
+        7,
+        5,
+        -96
+      ],
+      "socketLeverPivot": [
+        38,
+        4,
+        -95
+      ],
+      "coolerMountZ": [
+        -107,
+        -17
+      ],
+      "dimmX": [
+        61.75,
+        70.85,
+        80.15,
+        89.75
+      ],
+      "dimmZ": -67.3,
+      "dimmClipZ": 4.5,
+      "dimmSlotCount": 4,
+      "pcie1CenterX": -34.3,
+      "pcie1CenterZ": 30.6,
+      "pcie1LatchPivot": [
+        13,
+        4.5,
+        30.6
+      ],
+      "m2SlotMouth": [
+        16,
+        3,
+        7
+      ],
+      "m2QLatch": [
+        -62,
+        3.6,
+        7
+      ],
+      "m2CoverOrigin": [
+        -21.2,
+        8,
+        7.6
+      ],
+      "hasM2Cover": true,
+      "screwCoords": [
+        [
+          -112,
+          -146
+        ],
+        [
+          8,
+          -146
+        ],
+        [
+          114,
+          -146
+        ],
+        [
+          -112,
+          -12
+        ],
+        [
+          8,
+          -12
+        ],
+        [
+          114,
+          -12
+        ],
+        [
+          -112,
+          142
+        ],
+        [
+          8,
+          142
+        ],
+        [
+          114,
+          142
+        ]
+      ],
+      "powerPorts": {
+        "atx24": [
+          116.5,
+          19.5,
+          -69.7
+        ],
+        "cpuEps8": [
+          -51.8,
+          13.8,
+          -146.7
+        ],
+        "frontPower": [
+          111.4,
+          9.8,
+          149
+        ],
+        "usbC": [
+          116.2,
+          9.2,
+          -33.8
+        ],
+        "usb3": [
+          115.8,
+          11.4,
+          -11.8
+        ],
+        "hdAudio": [
+          -79,
+          9.8,
+          149.4
+        ],
+        "cpuFanHeader": [
+          65.6,
+          11.2,
+          -147.1
+        ],
+        "aioPumpHeader": [
+          54,
+          11.2,
+          -147.1
+        ]
+      }
+    }
+  },
+  {
+    "category": "cpu",
+    "sku": "amd-ryzen-7-9800x3d",
+    "name": "AMD Ryzen 7 9800X3D",
+    "interactive": true,
+    "model": {
+      "path": "cpu/amd-ryzen-7-9800x3d/model.glb",
+      "bytes": 3384628,
+      "sha256": "443580572df639777e01e0845a2e9a2ec2a7465016d53828d0559b813f5f3b7e",
+      "source": "scripts/blender/build_cpu_ssd_glb.py"
+    },
+    "baked": true,
+    "anchors": {
+      "widthMm": 40,
+      "heightMm": 3.91,
+      "depthMm": 40
+    }
+  },
+  {
+    "category": "cooler",
+    "sku": "thermalright-ps120se",
+    "name": "Thermalright Phantom Spirit 120 SE",
+    "interactive": true,
+    "model": {
+      "path": "cooler/thermalright-ps120se/model.glb",
+      "bytes": 1810756,
+      "sha256": "09553ff1672bcccead999772314bf1b0da5861382cd002245fc82b7fdbae88e7",
+      "source": "final-assets/models/low/01_PC核心部件/04_CPU散热器_CPUCooler/CPUCooler__Thermalright_Phantom_Spirit_120_SE_Air_154mm_Black_Silver__65482c94477e815da41f39d8__主体__low.glb",
+      "sourceHash": "65482c94477e815da41f39d8"
+    },
+    "baked": true,
+    "anchors": {
+      "type": "air",
+      "hasDetachableFans": true,
+      "rotorCount": 2,
+      "heightMm": 154
+    }
+  },
+  {
+    "category": "memory",
+    "sku": "corsair-vengeance-rgb-ddr5",
+    "name": "Corsair Vengeance RGB DDR5",
+    "interactive": true,
+    "model": {
+      "path": "memory/corsair-vengeance-rgb-ddr5/model.glb",
+      "bytes": 184628,
+      "sha256": "fe9716b558e8dd7aac8d2c143994db57bbe8d71f8b31df513152682f5e94374d",
+      "source": "final-assets/models/low/01_PC核心部件/05_内存_RAM/RAM__Corsair_Vengeance_RGB_Black_DDR5-5200_CL40_32GB_(2x16GB)__676a1bc8f8064d997f466bac__主体__low.glb",
+      "sourceHash": "676a1bc8f8064d997f466bac"
+    },
+    "baked": true,
+    "anchors": {
+      "heightMm": 44,
+      "thicknessMm": 6.5,
+      "hasRgb": true
+    }
+  },
+  {
+    "category": "gpu",
+    "sku": "msi-rtx-4090-ventus-3x",
+    "name": "MSI GeForce RTX 4090 VENTUS 3X 24G OC",
+    "interactive": true,
+    "model": {
+      "path": "gpu/msi-rtx-4090-ventus-3x/model.glb",
+      "bytes": 4368016,
+      "sha256": "6f13ccc2fff45310e71c18d81b2745aedac6e339993503ab4c4391ed1c700a45",
+      "source": "final-assets/models/low/01_PC核心部件/02_显卡_GPU/GPU__MSI_GeForce_RTX_4090_VENTUS_3X_24G_OC_GDDR6X__65482cdb477e815da41f8960__主体__low.glb",
+      "sourceHash": "65482cdb477e815da41f8960"
+    },
+    "baked": true,
+    "anchors": {
+      "pcieFingerCenter": [
+        -70.1,
+        6.9,
+        77
+      ],
+      "visualWrapY": 77,
+      "bracketMinX": -168.9,
+      "topEdgeY": 126.8,
+      "lengthMm": 329.2,
+      "thicknessMm": 62.8,
+      "heightMm": 158,
+      "rotorCount": 3,
+      "seatedPositionOverride": [
+        35.8,
+        4,
+        23.7
+      ],
+      "bracketThumbscrewsOverride": [
+        [
+          -128.5,
+          104.8,
+          40
+        ],
+        [
+          -128.5,
+          104.8,
+          61.5
+        ]
+      ],
+      "power12vhpwrOverride": [
+        89.9,
+        126.8,
+        35.5
+      ]
+    }
+  },
+  {
+    "category": "storage",
+    "sku": "samsung-990-evo-1tb",
+    "name": "Samsung 990 EVO 1TB",
+    "interactive": true,
+    "model": {
+      "path": "storage/samsung-990-evo-1tb/model.glb",
+      "bytes": 1952796,
+      "sha256": "a24e8250b0f0e618091f85b4c3081c8b0432ceef2e800a2d4d54b462b7297e2c",
+      "source": "scripts/blender/build_cpu_ssd_glb.py"
+    },
+    "baked": true,
+    "anchors": {
+      "lengthMm": 80,
+      "widthMm": 22,
+      "heightMm": 2.18
+    }
+  },
+  {
+    "category": "psu",
+    "sku": "corsair-rm1000x-shift",
+    "name": "Corsair RM1000x SHIFT 1000W",
+    "interactive": true,
+    "model": {
+      "path": "psu/corsair-rm1000x-shift/model.glb",
+      "bytes": 1112464,
+      "sha256": "9d6f70897024bb1fef4464577466a3c41e5fde64e13c922b9f168e033538a691",
+      "source": "final-assets/models/low/01_PC核心部件/06_电源_PSU/PSU__Corsair_RM1000x_SHIFT_Side_Interface_1000W_Fully_Modular_80+_Gol__63f4f8ef1b94e1d0bd491e45__主体__low.glb",
+      "sourceHash": "63f4f8ef1b94e1d0bd491e45"
+    },
+    "baked": true,
+    "anchors": {
+      "widthMm": 150,
+      "heightMm": 86,
+      "lengthMm": 180
+    }
+  },
+  {
+    "category": "cooler",
+    "sku": "arctic-liquid-freezer-iii-360",
+    "name": "ARCTIC Liquid Freezer III 360 A-RGB",
+    "interactive": true,
+    "model": {
+      "path": "cooler/arctic-liquid-freezer-iii-360/model.glb",
+      "bytes": 2298164,
+      "sha256": "4c283d9aad3af233e1dd33379dedaaa0f550ef0bf49eb4c30ec12040dbfefc86",
+      "source": "final-assets/models/low/01_PC核心部件/04_CPU散热器_CPUCooler/CPUCooler__ARCTIC_Liquid_Freezer_III_360_A-RGB_48.82_CFM_Water_360mm_Black__673e9274515e13731358dacd__冷排__low.glb",
+      "sourceHash": "673e9274515e13731358dacd"
+    },
+    "baked": true,
+    "anchors": {
+      "type": "aio",
+      "radiatorSize": 360,
+      "fanCount": 3,
+      "pumpPorts": [
+        [
+          56,
+          44,
+          4
+        ],
+        [
+          56,
+          44,
+          -18.5
+        ]
+      ],
+      "radiatorPorts": [
+        [
+          188,
+          -11.5,
+          18
+        ],
+        [
+          188,
+          11.5,
+          18
+        ]
+      ]
+    }
+  },
+  {
+    "category": "case",
+    "sku": "fractal-design-north",
+    "name": "Fractal Design North",
+    "interactive": true,
+    "model": {
+      "path": "case/fractal-design-north/model.glb",
+      "bytes": 1874908,
+      "sha256": "f65c29c3a8aa1c27ab43f0f97da4c50feee3bf2dc13cf97333f903dc40ba7af2",
+      "source": "final-assets/models/low/01_PC核心部件/01_机箱_PCCase/PCCase__Fractal_Design_North_ATX_Mid_Tower_Black_Tempered_Glass_Side_Pan__63fb74161b94e1d0bd4a970c__主体__low.glb",
+      "sourceHash": "63fb74161b94e1d0bd4a970c"
+    },
+    "anchors": {
+      "dimensionsMm": [
+        215.1,
+        470.4,
+        448.5
+      ],
+      "halfW": 107.55,
+      "halfH": 235.22,
+      "rigPosition": [
+        0,
+        236.5,
+        -107.6
+      ],
+      "boardMount": {
+        "x": -71.4,
+        "y": 26.1,
+        "z": -37.9
+      },
+      "boardThicknessHalf": 2.3,
+      "boardInstalledWorld": [
+        -71.4,
+        274.4,
+        -79.2
+      ],
+      "psuMount": {
+        "x": -119.3,
+        "y": 31.7,
+        "z": 167.6
+      },
+      "psuRearX": -209.3,
+      "psuScrewCoords": [
+        [
+          38.7,
+          131.6
+        ],
+        [
+          174.7,
+          131.6
+        ],
+        [
+          38.7,
+          203.6
+        ],
+        [
+          174.7,
+          203.6
+        ]
+      ],
+      "frontFans": [
+        {
+          "x": 174.6,
+          "y": 108,
+          "z": 113.9
+        },
+        {
+          "x": 174.6,
+          "y": 108,
+          "z": -6.1
+        },
+        {
+          "x": 174.6,
+          "y": 108,
+          "z": -126.1
+        }
+      ],
+      "rearFan": {
+        "x": -192.7,
+        "y": 139.2,
+        "z": -119.7
+      },
+      "topFans": [
+        {
+          "x": -100.5,
+          "y": 128.6,
+          "z": -206.7
+        },
+        {
+          "x": 19.5,
+          "y": 128.6,
+          "z": -206.7
+        }
+      ],
+      "aioRadiator": {
+        "x": -40.5,
+        "y": 128.6,
+        "z": -210.7
+      },
+      "slotCoverGroups": [
+        {
+          "names": [
+            "case_Slot_Cover_2",
+            "case_Slot_Cover_3"
+          ],
+          "screwZ": 8.3,
+          "screwX": -199.2,
+          "screwY": 140.7
+        },
+        {
+          "names": [
+            "case_Slot_Cover_4"
+          ],
+          "screwZ": 38.9,
+          "screwX": -199.2,
+          "screwY": 140.7
+        }
+      ],
+      "panelPivot": {
+        "x": 0,
+        "y": 207.4,
+        "z": -10.2
+      },
+      "glassRearX": -212.2,
+      "powerButton": [
+        182.2,
+        167.8,
+        -234.6
+      ]
+    },
+    "baked": true
+  },
+  {
+    "category": "case",
+    "sku": "corsair-4000d-airflow-white",
+    "name": "CORSAIR 4000D AIRFLOW White",
+    "interactive": true,
+    "model": {
+      "path": "case/corsair-4000d-airflow-white/model.glb",
+      "bytes": 4079108,
+      "sha256": "34bee7ed2c87f659d71d19fde932acca16ad94d69e8fc1b6583a6d7430d5d870",
+      "source": "final-assets/models/low/01_PC核心部件/01_机箱_PCCase/PCCase__Corsair_4000D_AIRFLOW_Tempered_Glass_Mid-Tower_ATX_Case_-_White__5fbafbbe7564d160669a1637__主体__low.glb",
+      "sourceHash": "5fbafbbe7564d160669a1637"
+    },
+    "anchors": {
+      "dimensionsMm": [
+        230.4,
+        470.8,
+        468.4
+      ],
+      "halfW": 115.2,
+      "halfH": 235.42,
+      "rigPosition": [
+        0,
+        236.7,
+        -115.2
+      ],
+      "boardMount": {
+        "x": -79.1,
+        "y": 35.7,
+        "z": -53.3
+      },
+      "boardThicknessHalf": 2.3,
+      "boardInstalledWorld": [
+        -79.1,
+        290,
+        -77.2
+      ],
+      "psuMount": {
+        "x": -127.7,
+        "y": 39.3,
+        "z": 159.8
+      },
+      "psuRearX": -217.7,
+      "psuScrewCoords": [
+        [
+          46.3,
+          123.8
+        ],
+        [
+          182.3,
+          123.8
+        ],
+        [
+          46.3,
+          195.8
+        ],
+        [
+          182.3,
+          195.8
+        ]
+      ],
+      "frontFans": [
+        {
+          "x": 192.8,
+          "y": 115.5,
+          "z": 105.7
+        },
+        {
+          "x": 192.8,
+          "y": 115.5,
+          "z": -14.3
+        },
+        {
+          "x": 192.8,
+          "y": 115.5,
+          "z": -134.3
+        }
+      ],
+      "rearFan": {
+        "x": -205.2,
+        "y": 153.7,
+        "z": -141.9
+      },
+      "topFans": [
+        {
+          "x": -72.8,
+          "y": 144.3,
+          "z": -211.8
+        },
+        {
+          "x": 47.2,
+          "y": 144.3,
+          "z": -211.8
+        }
+      ],
+      "aioRadiator": {
+        "x": -12.8,
+        "y": 144.3,
+        "z": -215.8
+      },
+      "slotCoverGroups": [
+        {
+          "names": [
+            "case_Slot_Cover_2",
+            "case_Slot_Cover_3"
+          ],
+          "screwZ": -6.4,
+          "screwX": -206.7,
+          "screwY": 152.4
+        },
+        {
+          "names": [
+            "case_Slot_Cover_4"
+          ],
+          "screwZ": 24.1,
+          "screwX": -206.7,
+          "screwY": 152.4
+        }
+      ],
+      "panelPivot": {
+        "x": 0,
+        "y": 222.7,
+        "z": -8.9
+      },
+      "glassRearX": -222.2,
+      "powerButton": [
+        192.2,
+        179.7,
+        -234.8
+      ]
+    },
+    "baked": true
+  },
+  {
+    "category": "case",
+    "sku": "fractal-design-meshify-2-mini",
+    "name": "Fractal Design Meshify 2 Mini",
+    "interactive": true,
+    "model": {
+      "path": "case/fractal-design-meshify-2-mini/model.glb",
+      "bytes": 2383204,
+      "sha256": "07a007a6a3fec89d9d9ff1785e80e527ad4ec4814e0f22eb0b94c7d35482d49b",
+      "source": "final-assets/models/low/01_PC核心部件/01_机箱_PCCase/PCCase__Fractal_Design_Meshify_2_Mini_Micro_ATX_Mid_Tower_Black_with_Tin__6380438d7da097865a924d44__主体__low.glb",
+      "sourceHash": "6380438d7da097865a924d44"
+    },
+    "anchors": {
+      "dimensionsMm": [
+        205,
+        405.4,
+        395.9
+      ],
+      "halfW": 102.51,
+      "halfH": 202.71,
+      "rigPosition": [
+        0,
+        204,
+        -102.5
+      ],
+      "boardMount": {
+        "x": -50.2,
+        "y": 20.1,
+        "z": -7.2
+      },
+      "boardThicknessHalf": 2.3,
+      "boardInstalledWorld": [
+        -50.2,
+        211.2,
+        -80.1
+      ],
+      "psuMount": {
+        "x": -98.4,
+        "y": 27.5,
+        "z": 138.2
+      },
+      "psuRearX": -188.4,
+      "psuScrewCoords": [
+        [
+          34.5,
+          102.2
+        ],
+        [
+          170.5,
+          102.2
+        ],
+        [
+          34.5,
+          174.2
+        ],
+        [
+          170.5,
+          174.2
+        ]
+      ],
+      "frontFans": [
+        {
+          "x": 150,
+          "y": 104.1,
+          "z": 115.4
+        },
+        {
+          "x": 150,
+          "y": 104.1,
+          "z": -4.6
+        },
+        {
+          "x": 150,
+          "y": 104.1,
+          "z": -124.6
+        }
+      ],
+      "rearFan": {
+        "x": -175,
+        "y": 135.7,
+        "z": -78.7
+      },
+      "topFans": [
+        {
+          "x": -77.8,
+          "y": 115,
+          "z": -173.3
+        },
+        {
+          "x": 42.2,
+          "y": 115,
+          "z": -173.3
+        }
+      ],
+      "aioRadiator": {
+        "x": -17.8,
+        "y": 115,
+        "z": -177.3
+      },
+      "slotCoverGroups": [
+        {
+          "names": [
+            "case_Slot_Cover_2",
+            "case_Slot_Cover_3"
+          ],
+          "screwZ": 43.7,
+          "screwX": -177.3,
+          "screwY": 142.8
+        },
+        {
+          "names": [
+            "case_Slot_Cover_4"
+          ],
+          "screwZ": 74.3,
+          "screwX": -177.3,
+          "screwY": 142.8
+        }
+      ],
+      "panelPivot": {
+        "x": 0,
+        "y": 204.2,
+        "z": -9.8
+      },
+      "glassRearX": -185.9,
+      "powerButton": [
+        155.9,
+        159.9,
+        -202.1
+      ]
+    },
+    "baked": true
+  },
+  {
+    "category": "motherboard",
+    "sku": "msi-mpg-b650-edge-wifi",
+    "name": "MSI MPG B650 EDGE WIFI",
+    "interactive": true,
+    "model": {
+      "path": "motherboard/msi-mpg-b650-edge-wifi/model.glb",
+      "bytes": 2299736,
+      "sha256": "e134f6e78ca0fb5e1d56b56f86338d8b47df3f5659d1ea87693f1a27d6a004b6",
+      "source": "final-assets/models/low/01_PC核心部件/03_主板_Motherboard/Motherboard__MSI_B650_MPG_EDGE_WIFI_AM5_DDR5_ATX__65482cc8477e815da41f7051__主体__low.glb",
+      "sourceHash": "65482cc8477e815da41f7051"
+    },
+    "anchors": {
+      "formFactor": "ATX",
+      "cpu": [
+        4.9,
+        4.6,
+        -62.2
+      ],
+      "cpuTopY": 8.51,
+      "socketCoverPivot": [
+        4.9,
+        5,
+        -96.2
+      ],
+      "socketLeverPivot": [
+        35.9,
+        4,
+        -95.2
+      ],
+      "coolerMountZ": [
+        -107.2,
+        -17.2
+      ],
+      "dimmX": [
+        61.1,
+        70.4,
+        79.5,
+        88.4
+      ],
+      "dimmZ": -60.5,
+      "dimmClipZ": 11.7,
+      "dimmSlotCount": 4,
+      "pcie1CenterX": -34.1,
+      "pcie1CenterZ": 33.1,
+      "pcie1LatchPivot": [
+        13.2,
+        4.5,
+        33.1
+      ],
+      "m2SlotMouth": [
+        16.9,
+        3,
+        1.4
+      ],
+      "m2QLatch": [
+        -61.1,
+        3.6,
+        1.4
+      ],
+      "m2CoverOrigin": [
+        -20.1,
+        8,
+        1.4
+      ],
+      "hasM2Cover": false,
+      "screwCoords": [
+        [
+          -112,
+          -146
+        ],
+        [
+          8,
+          -146
+        ],
+        [
+          114,
+          -146
+        ],
+        [
+          -112,
+          -12
+        ],
+        [
+          8,
+          -12
+        ],
+        [
+          114,
+          -12
+        ],
+        [
+          -112,
+          142
+        ],
+        [
+          8,
+          142
+        ],
+        [
+          114,
+          142
+        ]
+      ],
+      "powerPorts": {
+        "atx24": [
+          116.7,
+          19.5,
+          -60.5
+        ],
+        "cpuEps8": [
+          -51.1,
+          13.8,
+          -147.3
+        ],
+        "frontPower": [
+          110.7,
+          9.8,
+          147
+        ],
+        "usbC": [
+          116.7,
+          9.2,
+          -24.5
+        ],
+        "usb3": [
+          116.7,
+          11.4,
+          -2.5
+        ],
+        "hdAudio": [
+          -86.1,
+          9.8,
+          147
+        ],
+        "cpuFanHeader": [
+          59.9,
+          11.2,
+          -147.3
+        ],
+        "aioPumpHeader": [
+          47.9,
+          11.2,
+          -147.3
+        ]
+      }
+    },
+    "baked": true
+  },
+  {
+    "category": "motherboard",
+    "sku": "asrock-b650m-pro-rs",
+    "name": "ASRock B650M Pro RS",
+    "interactive": true,
+    "model": {
+      "path": "motherboard/asrock-b650m-pro-rs/model.glb",
+      "bytes": 2249512,
+      "sha256": "2dbd1555f4c95271c4a2d4b30deeb6578c20e58ea46ca964463d07c03c0cbfa2",
+      "source": "final-assets/models/low/01_PC核心部件/03_主板_Motherboard/Motherboard__ASROCK_B650M_PRO_RS_AM5_DDR5_MICRO-ATX__67b6700ebe516afe5c605616__主体__low.glb",
+      "sourceHash": "67b6700ebe516afe5c605616"
+    },
+    "anchors": {
+      "formFactor": "mATX",
+      "cpu": [
+        11.3,
+        4.6,
+        -76.7
+      ],
+      "cpuTopY": 8.51,
+      "socketCoverPivot": [
+        11.3,
+        5,
+        -110.7
+      ],
+      "socketLeverPivot": [
+        42.3,
+        4,
+        -109.7
+      ],
+      "coolerMountZ": [
+        -121.7,
+        -31.7
+      ],
+      "dimmX": [
+        67.2,
+        76.7,
+        86.3,
+        95.7
+      ],
+      "dimmZ": -76.3,
+      "dimmClipZ": -4.1,
+      "dimmSlotCount": 4,
+      "pcie1CenterX": -33.3,
+      "pcie1CenterZ": 12.8,
+      "pcie1LatchPivot": [
+        14,
+        4.5,
+        12.8
+      ],
+      "m2SlotMouth": [
+        23.3,
+        3,
+        -16
+      ],
+      "m2QLatch": [
+        -54.7,
+        3.6,
+        -16
+      ],
+      "m2CoverOrigin": [
+        -13.7,
+        8,
+        -16
+      ],
+      "hasM2Cover": false,
+      "screwCoords": [
+        [
+          -112,
+          -146
+        ],
+        [
+          8,
+          -146
+        ],
+        [
+          114,
+          -146
+        ],
+        [
+          -112,
+          -12
+        ],
+        [
+          8,
+          -12
+        ],
+        [
+          114,
+          -12
+        ]
+      ],
+      "powerPorts": {
+        "atx24": [
+          117.5,
+          19.5,
+          -76.3
+        ],
+        "cpuEps8": [
+          -44.7,
+          13.8,
+          -148.1
+        ],
+        "frontPower": [
+          111.5,
+          9.8,
+          85.7
+        ],
+        "usbC": [
+          117.5,
+          9.2,
+          -40.3
+        ],
+        "usb3": [
+          117.5,
+          11.4,
+          -18.3
+        ],
+        "hdAudio": [
+          -86.4,
+          9.8,
+          85.7
+        ],
+        "cpuFanHeader": [
+          66.3,
+          11.2,
+          -148.1
+        ],
+        "aioPumpHeader": [
+          54.3,
+          11.2,
+          -148.1
+        ]
+      }
+    },
+    "baked": true
+  },
+  {
+    "category": "motherboard",
+    "sku": "asrock-a620ai-wifi",
+    "name": "ASRock A620AI WiFi",
+    "interactive": true,
+    "model": {
+      "path": "motherboard/asrock-a620ai-wifi/model.glb",
+      "bytes": 2069860,
+      "sha256": "ec9758978ae43eef91a9d93e9f04565885b18af0caa5ea5ecc292df3fdbdd622",
+      "source": "final-assets/models/low/01_PC核心部件/03_主板_Motherboard/Motherboard__ASROCK_A620AI_WIFI_AM5_DDR5_MINI_ITX__688ec90e3ebf909c29b7c3ca__主体__low.glb",
+      "sourceHash": "688ec90e3ebf909c29b7c3ca"
+    },
+    "anchors": {
+      "formFactor": "Mini-ITX",
+      "cpu": [
+        -35.5,
+        4.6,
+        -80.9
+      ],
+      "cpuTopY": 8.51,
+      "socketCoverPivot": [
+        -35.5,
+        5,
+        -114.9
+      ],
+      "socketLeverPivot": [
+        -4.5,
+        4,
+        -113.9
+      ],
+      "coolerMountZ": [
+        -125.9,
+        -35.9
+      ],
+      "dimmX": [
+        21,
+        30
+      ],
+      "dimmZ": -74.9,
+      "dimmClipZ": -2.7,
+      "dimmSlotCount": 2,
+      "pcie1CenterX": -34.5,
+      "pcie1CenterZ": 11.9,
+      "pcie1LatchPivot": [
+        12.8,
+        4.5,
+        11.9
+      ],
+      "m2SlotMouth": [
+        -23.5,
+        3,
+        -18.5
+      ],
+      "m2QLatch": [
+        -101.5,
+        3.6,
+        -18.5
+      ],
+      "m2CoverOrigin": [
+        -60.5,
+        8,
+        -18.5
+      ],
+      "hasM2Cover": false,
+      "screwCoords": [
+        [
+          -112,
+          -146
+        ],
+        [
+          8,
+          -146
+        ],
+        [
+          -112,
+          -12
+        ],
+        [
+          8,
+          -12
+        ]
+      ],
+      "powerPorts": {
+        "atx24": [
+          43.3,
+          19.5,
+          -74.9
+        ],
+        "cpuEps8": [
+          -91.5,
+          13.8,
+          -150
+        ],
+        "frontPower": [
+          37.3,
+          9.8,
+          12.5
+        ],
+        "usbC": [
+          43.3,
+          9.2,
+          -38.9
+        ],
+        "usb3": [
+          43.3,
+          11.4,
+          -16.9
+        ],
+        "hdAudio": [
+          -86.2,
+          9.8,
+          12.5
+        ],
+        "cpuFanHeader": [
+          19.5,
+          11.2,
+          -150
+        ],
+        "aioPumpHeader": [
+          7.5,
+          11.2,
+          -150
+        ]
+      }
+    },
+    "baked": true
+  },
+  {
+    "category": "cooler",
+    "sku": "arctic-freezer-36-black",
+    "name": "ARCTIC Freezer 36 Black",
+    "interactive": true,
+    "model": {
+      "path": "cooler/arctic-freezer-36-black/model.glb",
+      "bytes": 1025716,
+      "sha256": "38d25e83ddd77a4995856583e033b168afdec19babaf3548b459e41467b38e3d",
+      "source": "final-assets/models/low/01_PC核心部件/04_CPU散热器_CPUCooler/CPUCooler__ARCTIC_Freezer_36_(Black)_CPU_Cooler__68af52a1d830121cb4dea71c__主体__low.glb",
+      "sourceHash": "68af52a1d830121cb4dea71c"
+    },
+    "anchors": {
+      "type": "air",
+      "hasDetachableFans": false,
+      "rotorCount": 2,
+      "heightMm": 159.4
+    },
+    "baked": true
+  },
+  {
+    "category": "cooler",
+    "sku": "arctic-liquid-freezer-iii-pro-240",
+    "name": "ARCTIC Liquid Freezer III Pro 240",
+    "interactive": true,
+    "model": {
+      "path": "cooler/arctic-liquid-freezer-iii-pro-240/model.glb",
+      "bytes": 2121720,
+      "sha256": "8fc970b99f15504ffc266f932685499bcd27c3598d823e438ad06fc15b8c8525",
+      "source": "final-assets/models/low/01_PC核心部件/04_CPU散热器_CPUCooler/CPUCooler__ARCTIC_Liquid_Freezer_III_Pro_240mm_Black__688ec7893ebf909c29b72979__冷排__low.glb",
+      "sourceHash": "688ec7893ebf909c29b72979"
+    },
+    "anchors": {
+      "type": "aio",
+      "radiatorSize": 240,
+      "fanCount": 2,
+      "pumpPorts": [
+        [
+          55.3,
+          60.9,
+          4
+        ],
+        [
+          55.3,
+          60.9,
+          -18.9
+        ]
+      ],
+      "radiatorPorts": [
+        [
+          129.2,
+          10.9,
+          23.4
+        ],
+        [
+          129.2,
+          -12,
+          23.4
+        ]
+      ]
+    },
+    "baked": true
+  },
+  {
+    "category": "cooler",
+    "sku": "nzxt-kraken-elite-360",
+    "name": "NZXT Kraken Elite 360",
+    "interactive": true,
+    "model": {
+      "path": "cooler/nzxt-kraken-elite-360/model.glb",
+      "bytes": 4374308,
+      "sha256": "da688ee3ff144323eca127ea568a2f024c0d8131453827cded8bab01ab14fb78",
+      "source": "final-assets/models/low/01_PC核心部件/04_CPU散热器_CPUCooler/CPUCooler__NZXT_Kraken_Elite_360_Black_(2024)__67b669b6e8135f6fdee9963c__冷排__low.glb",
+      "sourceHash": "67b669b6e8135f6fdee9963c"
+    },
+    "anchors": {
+      "type": "aio",
+      "radiatorSize": 360,
+      "fanCount": 3,
+      "pumpPorts": [
+        [
+          42.1,
+          34.7,
+          -8.5
+        ],
+        [
+          42.1,
+          34.7,
+          8.4
+        ]
+      ],
+      "radiatorPorts": [
+        [
+          186.2,
+          -31.3,
+          35
+        ],
+        [
+          186.2,
+          31.3,
+          35
+        ]
+      ]
+    },
+    "baked": true
+  },
+  {
+    "category": "memory",
+    "sku": "kingston-fury-beast-ddr5",
+    "name": "Kingston FURY Beast DDR5",
+    "interactive": true,
+    "model": {
+      "path": "memory/kingston-fury-beast-ddr5/model.glb",
+      "bytes": 505068,
+      "sha256": "de8ffa17c4e1b9215da92a8ba57dc4cdbd0ba5850ca9b57ea1f2dd64d49ed7e6",
+      "source": "final-assets/models/low/01_PC核心部件/05_内存_RAM/RAM__Kingston_FURY_Beast_32GB_(2x16GB)_6000MHz_DDR5_CL40_DIMM_(Kit_of__6333117e113be9429703a3be__主体__low.glb",
+      "sourceHash": "6333117e113be9429703a3be"
+    },
+    "anchors": {
+      "heightMm": 35.3,
+      "thicknessMm": 6.1,
+      "hasRgb": false
+    },
+    "baked": true
+  },
+  {
+    "category": "memory",
+    "sku": "teamgroup-tforce-delta-rgb-ddr5",
+    "name": "TEAMGROUP T-Force Delta RGB DDR5",
+    "interactive": true,
+    "model": {
+      "path": "memory/teamgroup-tforce-delta-rgb-ddr5/model.glb",
+      "bytes": 223444,
+      "sha256": "126e7ae0928373df75d8b7546e1e4427d6e10721f5d8c950c1cf4e0b6b14c3ab",
+      "source": "final-assets/models/low/01_PC核心部件/05_内存_RAM/RAM__TEAMGROUP_T-Force_Delta_RGB_Black_DDR5-5200_CL40_16GB_(1x16GB)__67cba691e8d3aa2721efd7c8__主体__low.glb",
+      "sourceHash": "67cba691e8d3aa2721efd7c8"
+    },
+    "anchors": {
+      "heightMm": 44.9,
+      "thicknessMm": 6.5,
+      "hasRgb": true
+    },
+    "baked": true
+  },
+  {
+    "category": "memory",
+    "sku": "crucial-pro-ddr5-white",
+    "name": "Crucial Pro DDR5 White",
+    "interactive": true,
+    "model": {
+      "path": "memory/crucial-pro-ddr5-white/model.glb",
+      "bytes": 173276,
+      "sha256": "ce10dc77ae3cf2c76ee6ed6fb11b827862b43457c1b3582fead61b5ff3ac3347",
+      "source": "final-assets/models/low/01_PC核心部件/05_内存_RAM/RAM__Crucial_Pro_32GB_(16GBx2)_DDR5-6400_CL32_White__699773f4acb5f3785af0504c__主体__low.glb",
+      "sourceHash": "699773f4acb5f3785af0504c"
+    },
+    "anchors": {
+      "heightMm": 34.7,
+      "thicknessMm": 6.2,
+      "hasRgb": false
+    },
+    "baked": true
+  },
+  {
+    "category": "gpu",
+    "sku": "asus-dual-rtx-4070-white",
+    "name": "ASUS Dual GeForce RTX 4070 White",
+    "interactive": true,
+    "model": {
+      "path": "gpu/asus-dual-rtx-4070-white/model.glb",
+      "bytes": 954804,
+      "sha256": "6223799e6a6c7b704b7806747e7cd3e9d3db82e57efe0d36b56f012a44967b0b",
+      "source": "final-assets/models/low/01_PC核心部件/02_显卡_GPU/GPU__ASUS_Dual_GeForce_RTXTM_4070_EVO_White_Edition_12GB_GDDR6X__6806be26f891575aac590817__主体__low.glb",
+      "sourceHash": "6806be26f891575aac590817"
+    },
+    "anchors": {
+      "pcieFingerCenter": [
+        -26.9,
+        15.6,
+        58.7
+      ],
+      "visualWrapY": 58.7,
+      "bracketMinX": -126.5,
+      "topEdgeY": 127.5,
+      "lengthMm": 253,
+      "thicknessMm": 53,
+      "heightMm": 137.5,
+      "rotorCount": 0,
+      "powerOffsetFromFinger": [
+        83.8,
+        123.5,
+        10
+      ]
+    },
+    "baked": true
+  },
+  {
+    "category": "gpu",
+    "sku": "msi-rtx-4080-super-expert",
+    "name": "MSI GeForce RTX 4080 SUPER EXPERT",
+    "interactive": true,
+    "model": {
+      "path": "gpu/msi-rtx-4080-super-expert/model.glb",
+      "bytes": 1439956,
+      "sha256": "36b5d8de1334335e6193d1b900eedbbf1041374808d61aade749ff46bfc0b95e",
+      "source": "final-assets/models/low/01_PC核心部件/02_显卡_GPU/GPU__MSI_GeForce_RTX_4080_SUPER_EXPERT_16GB_GDDR6X__65d2aa5813d76ec615c9017d__主体__low.glb",
+      "sourceHash": "65d2aa5813d76ec615c9017d"
+    },
+    "anchors": {
+      "pcieFingerCenter": [
+        -61,
+        11.9,
+        63.5
+      ],
+      "visualWrapY": 63.5,
+      "bracketMinX": -162.4,
+      "topEdgeY": 141,
+      "lengthMm": 324.8,
+      "thicknessMm": 61,
+      "heightMm": 155.1,
+      "rotorCount": 2,
+      "powerOffsetFromFinger": [
+        134,
+        137,
+        10
+      ]
+    },
+    "baked": true
+  },
+  {
+    "category": "gpu",
+    "sku": "asrock-rx-7900-xtx-phantom",
+    "name": "ASRock Phantom Gaming RX 7900 XTX",
+    "interactive": true,
+    "model": {
+      "path": "gpu/asrock-rx-7900-xtx-phantom/model.glb",
+      "bytes": 5060516,
+      "sha256": "5f27c1214e37211f6a5a95cebf5530a3caabfb990614bf895678ac4d673cd662",
+      "source": "final-assets/models/low/01_PC核心部件/02_显卡_GPU/GPU__ASRock_Phantom_Gaming_OC_Radeon_RX_7900_XTX_24GB_GDDR6__676a1bd9f8064d997f46b831__主体__low.glb",
+      "sourceHash": "676a1bd9f8064d997f46b831"
+    },
+    "anchors": {
+      "pcieFingerCenter": [
+        -71.4,
+        13.4,
+        62.5
+      ],
+      "visualWrapY": 62.5,
+      "bracketMinX": -170.2,
+      "topEdgeY": 140,
+      "lengthMm": 340.4,
+      "thicknessMm": 58.3,
+      "heightMm": 155.1,
+      "rotorCount": 0,
+      "powerOffsetFromFinger": [
+        148,
+        136,
+        10
+      ]
+    },
+    "baked": true
+  },
+  {
+    "category": "psu",
+    "sku": "msi-mag-a850gl-850w",
+    "name": "MSI MAG A850GL PCIE5 850W",
+    "interactive": true,
+    "model": {
+      "path": "psu/msi-mag-a850gl-850w/model.glb",
+      "bytes": 1181380,
+      "sha256": "b946a0db1778cfa7e4089f3ce39c8a54f3bf5bba08325f5227bdb738b0499c0b",
+      "source": "final-assets/models/low/01_PC核心部件/06_电源_PSU/PSU__MSI_MAG_A850GL_PCIE5_850W_Fully_Modular_80+_Gold_Certified__676a1bd3f8064d997f46a0f2__主体__low.glb",
+      "sourceHash": "676a1bd3f8064d997f46a0f2"
+    },
+    "anchors": {
+      "widthMm": 150,
+      "heightMm": 86,
+      "lengthMm": 140
+    },
+    "baked": true
+  },
+  {
+    "category": "psu",
+    "sku": "asus-rog-strix-850g-white",
+    "name": "ASUS ROG STRIX 850G White",
+    "interactive": true,
+    "model": {
+      "path": "psu/asus-rog-strix-850g-white/model.glb",
+      "bytes": 3072904,
+      "sha256": "bc34cf270b3a3fafc4c249c6b6dfec89197d51d4879a786c2fd13348ac002545",
+      "source": "final-assets/models/low/01_PC核心部件/06_电源_PSU/PSU__Asus_ROG-STRIX-850G-GUNDAM-EDITION_White_850W_Fully_Modular_80+__67cba6b7e8d3aa2721f0d806__主体__low.glb",
+      "sourceHash": "67cba6b7e8d3aa2721f0d806"
+    },
+    "anchors": {
+      "widthMm": 150,
+      "heightMm": 86,
+      "lengthMm": 160
+    },
+    "baked": true
+  },
+  {
+    "category": "psu",
+    "sku": "bequiet-dark-power-14-1000w",
+    "name": "be quiet! Dark Power 14 1000W",
+    "interactive": true,
+    "model": {
+      "path": "psu/bequiet-dark-power-14-1000w/model.glb",
+      "bytes": 693508,
+      "sha256": "443304117c4508b4ae34e3d25fb1e862828497b0997effb2b7af9d83392e3aae",
+      "source": "final-assets/models/low/01_PC核心部件/06_电源_PSU/PSU__be_quiet!_DARK_POWER_14_1000W__69f94f43836166868c4cd66f__主体__low.glb",
+      "sourceHash": "69f94f43836166868c4cd66f"
+    },
+    "anchors": {
+      "widthMm": 150,
+      "heightMm": 86,
+      "lengthMm": 175
+    },
+    "baked": true
+  }
+]

@@ -1,5 +1,7 @@
 import { controllers } from '../controller/index.js';
 import { categories } from '../service/parts.js';
+import { ASSET_CATEGORY_IDS } from '../../../shared/asset-catalog.js';
+
 const id = { type: 'string', minLength: 1, maxLength: 100 };
 const params = {
   type: 'object',
@@ -7,29 +9,9 @@ const params = {
   properties: { id },
   additionalProperties: false,
 };
-const selection = {
-  type: 'object',
-  additionalProperties: false,
-  properties: Object.fromEntries(categories.map((c) => [c, id])),
-};
-const checkBody = {
-  type: 'object',
-  required: ['selection'],
-  properties: { selection },
-  additionalProperties: false,
-};
-const buildBody = {
-  type: 'object',
-  required: ['name', 'selection'],
-  properties: {
-    name: { type: 'string', minLength: 1, maxLength: 80, pattern: '\\S' },
-    selection,
-    assembly: { anyOf: [{ type: 'object' }, { type: 'null' }] },
-  },
-  additionalProperties: false,
-};
-export function routes(app, builds) {
-  const c = controllers(builds);
+
+export function routes(app) {
+  const c = controllers();
   app.get(
     '/api/parts',
     {
@@ -47,10 +29,40 @@ export function routes(app, builds) {
     c.parts,
   );
   app.get('/api/parts/:id', { schema: { params } }, c.part);
-  app.post('/api/builds/check', { schema: { body: checkBody } }, c.check);
-  app.get('/api/builds', c.list);
-  app.post('/api/builds', { schema: { body: buildBody } }, c.create);
-  app.get('/api/builds/:id', { schema: { params } }, c.get);
-  app.put('/api/builds/:id', { schema: { params, body: buildBody } }, c.update);
-  app.delete('/api/builds/:id', { schema: { params } }, c.remove);
+  app.get(
+    '/api/assets',
+    {
+      schema: {
+        querystring: {
+          type: 'object',
+          properties: {
+            category: { type: 'string', enum: ['all', ...ASSET_CATEGORY_IDS] },
+            q: { type: 'string', maxLength: 120 },
+            page: { type: 'string', pattern: '^[1-9][0-9]{0,4}$' },
+            pageSize: { type: 'string', pattern: '^[1-9][0-9]{0,2}$' },
+          },
+          additionalProperties: false,
+        },
+      },
+    },
+    c.assets,
+  );
+  app.get('/api/assets/:id', { schema: { params } }, c.asset);
+  app.get(
+    '/api/assets/:id/model',
+    {
+      schema: {
+        params,
+        querystring: {
+          type: 'object',
+          properties: {
+            quality: { type: 'string', enum: ['low', 'high'] },
+            v: { type: 'string', maxLength: 64 },
+          },
+          additionalProperties: false,
+        },
+      },
+    },
+    c.assetModel,
+  );
 }

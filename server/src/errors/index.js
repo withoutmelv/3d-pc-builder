@@ -1,7 +1,7 @@
 export const errorCodes = {
   VALIDATION_ERROR: [400, '请求参数不合法'],
   PART_NOT_FOUND: [404, '所选配件不存在'],
-  BUILD_NOT_FOUND: [404, '配置不存在'],
+  ASSET_NOT_FOUND: [404, '所选 3D 资产不存在'],
   ROUTE_NOT_FOUND: [404, '接口不存在'],
   INTERNAL_ERROR: [500, '服务暂时不可用，请稍后重试'],
 };

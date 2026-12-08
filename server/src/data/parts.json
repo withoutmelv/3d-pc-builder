@@ -1,6 +1,7 @@
 [
   {
     "id": "case-air",
+    "sku": "lianli-lancool-216",
     "category": "case",
     "name": "LIAN LI LANCOOL 216X",
     "brand": "LIAN LI",
@@ -21,10 +22,11 @@
   },
   {
     "id": "board-a5",
+    "sku": "asus-rog-strix-b850f",
     "category": "motherboard",
-    "name": "ROG STRIX B850-F GAMING WIFI7 NEO",
+    "name": "ROG STRIX B850-F GAMING WIFI",
     "brand": "ASUS ROG",
-    "description": "ROG STRIX B850-F GAMING WIFI7 NEO 参考建模。",
+    "description": "ROG STRIX B850-F GAMING WIFI 参考建模。",
     "price": null,
     "specs": {
       "socket": "AM5",
@@ -39,43 +41,8 @@
     "summary": "AM5 / DDR5 / ATX"
   },
   {
-    "id": "board-a4",
-    "category": "motherboard",
-    "name": "B550 ESSENTIAL",
-    "brand": "CORE LAB",
-    "description": "AM4 平台的实用型主板。",
-    "price": 599,
-    "specs": {
-      "socket": "AM4",
-      "memoryType": "DDR4",
-      "formFactor": "mATX",
-      "storageInterfaces": ["M.2 NVMe"]
-    },
-    "dimensions": [244, 244, 8],
-    "modelKey": "motherboard",
-    "color": "#343132",
-    "summary": "AM4 / DDR4 / mATX"
-  },
-  {
-    "id": "board-large",
-    "category": "motherboard",
-    "name": "X670 EXTENDED",
-    "brand": "CORE LAB",
-    "description": "扩展版主板，用于体验机箱规格冲突。",
-    "price": 1799,
-    "specs": {
-      "socket": "AM5",
-      "memoryType": "DDR5",
-      "formFactor": "E-ATX",
-      "storageInterfaces": ["M.2 NVMe"]
-    },
-    "dimensions": [305, 330, 8],
-    "modelKey": "motherboard",
-    "color": "#292c36",
-    "summary": "AM5 / DDR5 / E-ATX"
-  },
-  {
     "id": "cpu-a5",
+    "sku": "amd-ryzen-7-9800x3d",
     "category": "cpu",
     "name": "AMD Ryzen 7 9800X3D",
     "brand": "AMD",
@@ -91,23 +58,8 @@
     "summary": "AM5 / Ryzen 7 / 9800X3D"
   },
   {
-    "id": "cpu-a4",
-    "category": "cpu",
-    "name": "R5 6 核处理器 · AM4",
-    "brand": "CORE LAB",
-    "description": "用于 AM4 平台的演示处理器。",
-    "price": 699,
-    "specs": {
-      "socket": "AM4",
-      "cores": 6
-    },
-    "dimensions": [40, 40, 5],
-    "modelKey": "cpu",
-    "color": "#b8bcc0",
-    "summary": "AM4 / 6 核"
-  },
-  {
     "id": "cooler-air",
+    "sku": "thermalright-ps120se",
     "category": "cooler",
     "name": "Thermalright Phantom Spirit 120 SE",
     "brand": "Thermalright",
@@ -123,22 +75,27 @@
     "summary": "双塔 / 双风扇 / 120 SE"
   },
   {
-    "id": "cooler-tall",
+    "id": "cooler-aio",
+    "sku": "arctic-liquid-freezer-iii-360",
     "category": "cooler",
-    "name": "BREEZE XL 180",
-    "brand": "演示品牌",
-    "description": "高塔散热结构，用于体验高度冲突。",
-    "price": 399,
+    "name": "ARCTIC Liquid Freezer III 360 A-RGB",
+    "brand": "ARCTIC",
+    "description": "ARCTIC Liquid Freezer III 360 A-RGB 参考建模。",
+    "price": null,
     "specs": {
-      "height": 180
+      "height": 68.5,
+      "type": "aio",
+      "radiator": 360,
+      "sockets": ["AM4", "AM5"]
     },
-    "dimensions": [130, 180, 95],
-    "modelKey": "cooler",
-    "color": "#81858b",
-    "summary": "塔式风冷 / 高度 180mm"
+    "dimensions": [398, 53, 120],
+    "modelKey": "coolerAio",
+    "color": "#1e232a",
+    "summary": "360 一体水冷 / A-RGB"
   },
   {
     "id": "ram-d5",
+    "sku": "corsair-vengeance-rgb-ddr5",
     "category": "memory",
     "name": "CORSAIR VENGEANCE RGB DDR5",
     "brand": "CORSAIR",
@@ -154,71 +111,25 @@
     "summary": "DDR5 / RGB / 双条套装"
   },
   {
-    "id": "ram-d4",
-    "category": "memory",
-    "name": "LUMA DDR4 16GB",
-    "brand": "CORE LAB",
-    "description": "两根 8GB 内存组成的 DDR4 套装。",
-    "price": 249,
-    "specs": {
-      "memoryType": "DDR4",
-      "capacity": "16GB (2 × 8GB)"
-    },
-    "dimensions": [133, 35, 8],
-    "modelKey": "memory",
-    "color": "#444a51",
-    "summary": "DDR4 / 16GB / 双条套装"
-  },
-  {
     "id": "gpu-dual",
+    "sku": "msi-rtx-4090-ventus-3x",
     "category": "gpu",
-    "name": "GIGABYTE RTX 4090 AERO OC 24G",
-    "brand": "GIGABYTE",
-    "description": "GIGABYTE RTX 4090 AERO OC 24G 参考建模。",
+    "name": "MSI GeForce RTX 4090 VENTUS 3X 24G OC",
+    "brand": "MSI",
+    "description": "MSI GeForce RTX 4090 VENTUS 3X 24G OC 参考建模。",
     "price": null,
     "specs": {
-      "length": 342,
+      "length": 322,
       "vram": "24GB"
     },
-    "dimensions": [342, 75, 150],
+    "dimensions": [322, 62, 136],
     "modelKey": "gpu",
     "color": "#b8bdc4",
     "summary": "RTX 4090 / 24GB / 三风扇"
   },
   {
-    "id": "gpu-triple",
-    "category": "gpu",
-    "name": "ARC TRIPLE 16G",
-    "brand": "演示品牌",
-    "description": "加长三风扇设计，观察不同尺寸的安装效果。",
-    "price": 4699,
-    "specs": {
-      "length": 325,
-      "vram": "16GB"
-    },
-    "dimensions": [325, 60, 125],
-    "modelKey": "gpu",
-    "color": "#424b56",
-    "summary": "16GB / 三风扇 / 325mm"
-  },
-  {
-    "id": "gpu-xl",
-    "category": "gpu",
-    "name": "ARC XL 24G",
-    "brand": "演示品牌",
-    "description": "超长显卡，用于体验机箱限长冲突。",
-    "price": 6999,
-    "specs": {
-      "length": 370,
-      "vram": "24GB"
-    },
-    "dimensions": [370, 70, 135],
-    "modelKey": "gpu",
-    "color": "#757c83",
-    "summary": "24GB / 三风扇 / 370mm"
-  },
-  {
     "id": "ssd-1",
+    "sku": "samsung-990-evo-1tb",
     "category": "storage",
     "name": "Samsung 990 EVO 1TB",
     "brand": "SAMSUNG",
@@ -228,57 +139,364 @@
       "capacity": "1TB",
       "interface": "M.2 NVMe"
     },
-    "dimensions": [80, 22, 2.38],
+    "dimensions": [80, 22, 2.39],
     "modelKey": "storage",
     "color": "#3e464d",
     "summary": "990 EVO / 1TB / M.2 NVMe"
   },
   {
-    "id": "ssd-2",
-    "category": "storage",
-    "name": "FLASH M.2 2TB",
-    "brand": "CORE LAB",
-    "description": "更大容量的 M.2 固态硬盘。",
-    "price": 699,
-    "specs": {
-      "capacity": "2TB",
-      "interface": "M.2 NVMe"
-    },
-    "dimensions": [80, 22, 7],
-    "modelKey": "storage",
-    "color": "#858a90",
-    "summary": "2TB / M.2 NVMe"
-  },
-  {
     "id": "psu-750",
+    "sku": "corsair-rm1000x-shift",
     "category": "psu",
-    "name": "CORSAIR RM1000x (2024)",
+    "name": "CORSAIR RM1000x SHIFT",
     "brand": "CORSAIR",
-    "description": "CORSAIR RM1000x (2024) 参考建模。",
+    "description": "CORSAIR RM1000x SHIFT 参考建模。",
     "price": null,
     "specs": {
       "wattage": 1000,
       "formFactor": "ATX"
     },
-    "dimensions": [150, 86, 160],
+    "dimensions": [150, 86, 180],
     "modelKey": "psu",
     "color": "#282d34",
-    "summary": "RM1000x / 2024 / 全模组"
+    "summary": "RM1000x SHIFT / 侧置接口 / 全模组"
   },
   {
-    "id": "psu-850",
+    "id": "case-north",
+    "sku": "fractal-design-north",
+    "category": "case",
+    "name": "Fractal Design North",
+    "brand": "Fractal Design",
+    "description": "Fractal Design North 校准 3D 模型。",
+    "price": null,
+    "specs": {
+      "formFactors": ["ATX", "mATX", "Mini-ITX"],
+      "maxGpuLength": 355,
+      "maxCoolerHeight": 170,
+      "psuFormFactors": ["ATX"],
+      "maxPsuLength": 255,
+      "maxBoardWidth": 244,
+      "maxTopRadiator": 240
+    },
+    "dimensions": [215.1, 470.4, 448.5],
+    "modelKey": "case",
+    "color": "#2b2520",
+    "summary": "North 核桃木格栅 / ATX 中塔"
+  },
+  {
+    "id": "case-4000d-white",
+    "sku": "corsair-4000d-airflow-white",
+    "category": "case",
+    "name": "CORSAIR 4000D AIRFLOW White",
+    "brand": "CORSAIR",
+    "description": "CORSAIR 4000D AIRFLOW White 校准 3D 模型。",
+    "price": null,
+    "specs": {
+      "formFactors": ["ATX", "mATX", "Mini-ITX"],
+      "maxGpuLength": 360,
+      "maxCoolerHeight": 170,
+      "psuFormFactors": ["ATX"],
+      "maxPsuLength": 220,
+      "maxBoardWidth": 277,
+      "maxTopRadiator": 280
+    },
+    "dimensions": [230.4, 470.8, 468.4],
+    "modelKey": "case",
+    "color": "#e5e8ec",
+    "summary": "4000D 白色风道 / ATX 中塔"
+  },
+  {
+    "id": "case-meshify2-mini",
+    "sku": "fractal-design-meshify-2-mini",
+    "category": "case",
+    "name": "Fractal Design Meshify 2 Mini",
+    "brand": "Fractal Design",
+    "description": "Fractal Design Meshify 2 Mini 校准 3D 模型。",
+    "price": null,
+    "specs": {
+      "formFactors": ["mATX", "Mini-ITX"],
+      "maxGpuLength": 331,
+      "maxCoolerHeight": 167,
+      "psuFormFactors": ["ATX"],
+      "maxPsuLength": 200,
+      "maxBoardWidth": 244,
+      "maxTopRadiator": 240
+    },
+    "dimensions": [205, 405.4, 395.9],
+    "modelKey": "case",
+    "color": "#23262b",
+    "summary": "Meshify 2 Mini / mATX 紧凑塔"
+  },
+  {
+    "id": "board-msi-b650-edge",
+    "sku": "msi-mpg-b650-edge-wifi",
+    "category": "motherboard",
+    "name": "MSI MPG B650 EDGE WIFI",
+    "brand": "MSI",
+    "description": "MSI MPG B650 EDGE WIFI 校准 3D 模型。",
+    "price": null,
+    "specs": {
+      "socket": "AM5",
+      "memoryType": "DDR5",
+      "formFactor": "ATX",
+      "storageInterfaces": ["M.2 NVMe"],
+      "chipset": "B650"
+    },
+    "dimensions": [307.3, 252.7, 47.8],
+    "modelKey": "motherboard",
+    "color": "#cfd5dd",
+    "summary": "AM5 / DDR5 / 银白 ATX"
+  },
+  {
+    "id": "board-b650m-pro-rs",
+    "sku": "asrock-b650m-pro-rs",
+    "category": "motherboard",
+    "name": "ASRock B650M Pro RS",
+    "brand": "ASRock",
+    "description": "ASRock B650M Pro RS 校准 3D 模型。",
+    "price": null,
+    "specs": {
+      "socket": "AM5",
+      "memoryType": "DDR5",
+      "formFactor": "mATX",
+      "storageInterfaces": ["M.2 NVMe"],
+      "chipset": "B650"
+    },
+    "dimensions": [246.8, 253.9, 48.7],
+    "modelKey": "motherboard",
+    "color": "#8f969f",
+    "summary": "AM5 / DDR5 / mATX"
+  },
+  {
+    "id": "board-a620i-wifi",
+    "sku": "asrock-a620ai-wifi",
+    "category": "motherboard",
+    "name": "ASRock A620AI WiFi",
+    "brand": "ASRock",
+    "description": "ASRock A620AI WiFi 校准 3D 模型。",
+    "price": null,
+    "specs": {
+      "socket": "AM5",
+      "memoryType": "DDR5",
+      "formFactor": "Mini-ITX",
+      "storageInterfaces": ["M.2 NVMe"],
+      "chipset": "A620"
+    },
+    "dimensions": [175.5, 179.5, 55.5],
+    "modelKey": "motherboard",
+    "color": "#252930",
+    "summary": "AM5 / DDR5 / Mini-ITX"
+  },
+  {
+    "id": "cooler-freezer36",
+    "sku": "arctic-freezer-36-black",
+    "category": "cooler",
+    "name": "ARCTIC Freezer 36 Black",
+    "brand": "ARCTIC",
+    "description": "ARCTIC Freezer 36 Black 校准 3D 模型。",
+    "price": null,
+    "specs": {
+      "height": 159,
+      "type": "air",
+      "sockets": ["AM4", "AM5"]
+    },
+    "dimensions": [126, 159.4, 104.4],
+    "modelKey": "cooler",
+    "color": "#20242a",
+    "summary": "单塔 / 双风扇推拉 / 159mm"
+  },
+  {
+    "id": "cooler-aio-240",
+    "sku": "arctic-liquid-freezer-iii-pro-240",
+    "category": "cooler",
+    "name": "ARCTIC Liquid Freezer III Pro 240",
+    "brand": "ARCTIC",
+    "description": "ARCTIC Liquid Freezer III Pro 240 校准 3D 模型。",
+    "price": null,
+    "specs": {
+      "height": 68.5,
+      "type": "aio",
+      "radiator": 240,
+      "sockets": ["AM4", "AM5"]
+    },
+    "dimensions": [277, 53, 120],
+    "modelKey": "coolerAio",
+    "color": "#1b1f26",
+    "summary": "240 一体水冷 / 紧凑兼容"
+  },
+  {
+    "id": "cooler-kraken-elite-360",
+    "sku": "nzxt-kraken-elite-360",
+    "category": "cooler",
+    "name": "NZXT Kraken Elite 360",
+    "brand": "NZXT",
+    "description": "NZXT Kraken Elite 360 校准 3D 模型。",
+    "price": null,
+    "specs": {
+      "height": 65,
+      "type": "aio",
+      "radiator": 360,
+      "sockets": ["AM4", "AM5"]
+    },
+    "dimensions": [401, 53, 120],
+    "modelKey": "coolerAio",
+    "color": "#181b20",
+    "summary": "360 一体水冷 / 圆形 LCD 冷头"
+  },
+  {
+    "id": "ram-fury-beast",
+    "sku": "kingston-fury-beast-ddr5",
+    "category": "memory",
+    "name": "Kingston FURY Beast DDR5",
+    "brand": "Kingston",
+    "description": "Kingston FURY Beast DDR5 校准 3D 模型。",
+    "price": null,
+    "specs": {
+      "memoryType": "DDR5",
+      "capacity": "32GB (2 × 16GB)",
+      "hasRgb": false
+    },
+    "dimensions": [135, 35.3, 6.1],
+    "modelKey": "memory",
+    "color": "#22262c",
+    "summary": "DDR5-6000 / 32GB / 无光矮马甲"
+  },
+  {
+    "id": "ram-tforce-delta",
+    "sku": "teamgroup-tforce-delta-rgb-ddr5",
+    "category": "memory",
+    "name": "TEAMGROUP T-Force Delta RGB DDR5",
+    "brand": "TEAMGROUP",
+    "description": "TEAMGROUP T-Force Delta RGB DDR5 校准 3D 模型。",
+    "price": null,
+    "specs": {
+      "memoryType": "DDR5",
+      "capacity": "32GB (2 × 16GB)",
+      "hasRgb": true
+    },
+    "dimensions": [135, 44.9, 6.5],
+    "modelKey": "memory",
+    "color": "#1e232a",
+    "summary": "DDR5 / 32GB / 广角 RGB"
+  },
+  {
+    "id": "ram-crucial-pro-white",
+    "sku": "crucial-pro-ddr5-white",
+    "category": "memory",
+    "name": "Crucial Pro DDR5 White",
+    "brand": "Crucial",
+    "description": "Crucial Pro DDR5 White 校准 3D 模型。",
+    "price": null,
+    "specs": {
+      "memoryType": "DDR5",
+      "capacity": "32GB (2 × 16GB)",
+      "hasRgb": false
+    },
+    "dimensions": [135, 34.7, 6.2],
+    "modelKey": "memory",
+    "color": "#e2e6eb",
+    "summary": "DDR5-6400 / 32GB / 白色无光"
+  },
+  {
+    "id": "gpu-4070-white",
+    "sku": "asus-dual-rtx-4070-white",
+    "category": "gpu",
+    "name": "ASUS Dual GeForce RTX 4070 White",
+    "brand": "ASUS",
+    "description": "ASUS Dual GeForce RTX 4070 White 校准 3D 模型。",
+    "price": null,
+    "specs": {
+      "length": 253,
+      "vram": "12GB"
+    },
+    "dimensions": [253, 53, 137.5],
+    "modelKey": "gpu",
+    "color": "#e5e9ef",
+    "summary": "RTX 4070 / 12GB / 白色双风扇短卡"
+  },
+  {
+    "id": "gpu-4080s-expert",
+    "sku": "msi-rtx-4080-super-expert",
+    "category": "gpu",
+    "name": "MSI GeForce RTX 4080 SUPER EXPERT",
+    "brand": "MSI",
+    "description": "MSI GeForce RTX 4080 SUPER EXPERT 校准 3D 模型。",
+    "price": null,
+    "specs": {
+      "length": 312,
+      "vram": "16GB"
+    },
+    "dimensions": [324.8, 61, 155.1],
+    "modelKey": "gpu",
+    "color": "#9fa6ae",
+    "summary": "RTX 4080 SUPER / 16GB / 压铸铝双面推拉"
+  },
+  {
+    "id": "gpu-7900xtx",
+    "sku": "asrock-rx-7900-xtx-phantom",
+    "category": "gpu",
+    "name": "ASRock Phantom Gaming RX 7900 XTX",
+    "brand": "ASRock",
+    "description": "ASRock Phantom Gaming RX 7900 XTX 校准 3D 模型。",
+    "price": null,
+    "specs": {
+      "length": 330,
+      "vram": "24GB"
+    },
+    "dimensions": [340.4, 58.3, 155.1],
+    "modelKey": "gpu",
+    "color": "#252a32",
+    "summary": "RX 7900 XTX / 24GB / 三风扇 RGB"
+  },
+  {
+    "id": "psu-msi-a850gl",
+    "sku": "msi-mag-a850gl-850w",
     "category": "psu",
-    "name": "POWER 850 全模组",
-    "brand": "演示品牌",
-    "description": "850W 演示电源，未进行供电兼容性校验。",
-    "price": 649,
+    "name": "MSI MAG A850GL PCIE5 850W",
+    "brand": "MSI",
+    "description": "MSI MAG A850GL PCIE5 850W 校准 3D 模型。",
+    "price": null,
+    "specs": {
+      "wattage": 850,
+      "formFactor": "ATX"
+    },
+    "dimensions": [150, 86, 140],
+    "modelKey": "psu",
+    "color": "#22272e",
+    "summary": "850W / 金牌全模组 / 140mm 短机身"
+  },
+  {
+    "id": "psu-rog-850g-white",
+    "sku": "asus-rog-strix-850g-white",
+    "category": "psu",
+    "name": "ASUS ROG STRIX 850G White",
+    "brand": "ASUS ROG",
+    "description": "ASUS ROG STRIX 850G White 校准 3D 模型。",
+    "price": null,
     "specs": {
       "wattage": 850,
       "formFactor": "ATX"
     },
     "dimensions": [150, 86, 160],
     "modelKey": "psu",
-    "color": "#b0b5bb",
-    "summary": "850W / 全模组"
+    "color": "#e5e9ef",
+    "summary": "850W / 白色全模组 / 160mm"
+  },
+  {
+    "id": "psu-bequiet-dp14",
+    "sku": "bequiet-dark-power-14-1000w",
+    "category": "psu",
+    "name": "be quiet! Dark Power 14 1000W",
+    "brand": "be quiet!",
+    "description": "be quiet! Dark Power 14 1000W 校准 3D 模型。",
+    "price": null,
+    "specs": {
+      "wattage": 1000,
+      "formFactor": "ATX"
+    },
+    "dimensions": [150, 86, 175],
+    "modelKey": "psu",
+    "color": "#1b1e23",
+    "summary": "1000W / 钛金旗舰 / 175mm"
   }
 ]

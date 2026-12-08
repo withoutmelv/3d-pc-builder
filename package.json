@@ -10,6 +10,10 @@
     "build": "vite build --config web/vite.config.js",
     "start": "NODE_ENV=production node server/src/index.js",
     "test": "node --test server/test/*.test.js",
+    "validate:assets": "node scripts/validate-assets.mjs",
+    "bake:curated": "node scripts/bake-final-assets-batch.mjs",
+    "asset:build": "node scripts/build-pbr-asset.mjs build",
+    "asset:pack": "node scripts/build-pbr-asset.mjs pack",
     "format": "prettier --write web/src shared server/src server/test web/vite.config.js README.md package.json",
     "format:check": "prettier --check web/src shared server/src server/test web/vite.config.js README.md package.json"
   },

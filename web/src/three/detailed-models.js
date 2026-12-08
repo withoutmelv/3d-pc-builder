@@ -1,39 +1,153 @@
-import { isStockAvailable } from '../../../shared/stock-catalogue.js';
 import * as THREE from 'three';
-import { createSkuModel } from './sku-models.js';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import {
+  resolveBoardAnchors,
+  resolveCaseAnchors,
+  resolveCoolerAnchors,
+  resolveGpuAnchors,
+} from './hardware-anchors.js';
 
-// Source files stay beside their Blender sources; Vite emits only these GLBs.
-export const modelUrls = {
-  motherboard: new URL('../../../assets/motherboard/motherboard.glb', import.meta.url).href,
-  cpu: new URL('../../../assets/cpu/cpu-9800x3d.glb', import.meta.url).href,
-  memory: new URL('../../../assets/ram/ram.glb', import.meta.url).href,
-  storage: new URL('../../../assets/ssd/ssd.glb', import.meta.url).href,
-  gpu: new URL('../../../assets/gpu/gpu.glb', import.meta.url).href,
-  cooler: new URL('../../../assets/cooler/cooler.glb', import.meta.url).href,
-  psu: new URL('../../../assets/psu/psu.glb', import.meta.url).href,
-  case: new URL('../../../assets/case/case.glb', import.meta.url).href,
-};
+// Default baseline SKU IDs per category for fallback lookups and backwards-compatible test calls.
+export const DEFAULT_PART_ID_BY_CATEGORY = Object.freeze({
+  case: 'case-air',
+  motherboard: 'board-a5',
+  cpu: 'cpu-a5',
+  cooler: 'cooler-air',
+  coolerAio: 'cooler-aio',
+  memory: 'ram-d5',
+  gpu: 'gpu-dual',
+  storage: 'ssd-1',
+  psu: 'psu-750',
+});
+
+// Relative manifest paths for Node-based tests (never statically bundled by Vite).
+export const modelUrls = Object.freeze({
+  motherboard: 'assets/motherboard/asus-rog-strix-b850f/model.glb',
+  cpu: 'assets/cpu/amd-ryzen-7-9800x3d/model.glb',
+  memory: 'assets/memory/corsair-vengeance-rgb-ddr5/model.glb',
+  storage: 'assets/storage/samsung-990-evo-1tb/model.glb',
+  gpu: 'assets/gpu/msi-rtx-4090-ventus-3x/model.glb',
+  cooler: 'assets/cooler/thermalright-ps120se/model.glb',
+  coolerAio: 'assets/cooler/arctic-liquid-freezer-iii-360/model.glb',
+  psu: 'assets/psu/corsair-rm1000x-shift/model.glb',
+  case: 'assets/case/lianli-lancool-216/model.glb',
+});
+
 const sources = new Map();
-let pending;
-export function registerDetailedModel(category, scene) {
+const pendingLoads = new Map();
+const loaderByRenderer = new WeakMap();
+
+export function getAssetModelUrl(part) {
+  if (!part) return null;
+  if (part.modelUrl) return part.modelUrl;
+  const id = part.id || DEFAULT_PART_ID_BY_CATEGORY[part.modelKey || part.category];
+  if (!id) return null;
+  return `/api/assets/${encodeURIComponent(id)}/model?quality=low`;
+}
+
+export function sourceKeyForPart(part, fallbackCategory = null) {
+  if (typeof part === 'string') return part;
+  if (part?.id && sources.has(part.id)) return part.id;
+  const cat = part?.category || fallbackCategory;
+  if (cat === 'cooler' && (part?.id === 'cooler-aio' || part?.specs?.type === 'aio')) {
+    if (sources.has(part?.id)) return part.id;
+    if (sources.has('cooler-aio')) return 'cooler-aio';
+    return 'coolerAio';
+  }
+  const defId = DEFAULT_PART_ID_BY_CATEGORY[cat];
+  if (defId && sources.has(defId)) return defId;
+  return cat;
+}
+
+export function registerDetailedModel(key, scene) {
   scene.updateMatrixWorld(true);
-  sources.set(category, scene);
-}
-export function loadDetailedModels() {
-  pending ??= Promise.all(
-    Object.entries(modelUrls).map(async ([category, url]) => {
-      const gltf = await new GLTFLoader().loadAsync(url);
-      registerDetailedModel(category, gltf.scene);
-    }),
-  ).catch((error) => {
-    pending = null;
-    throw error;
+  // Expand quantized integer attributes once on load so downstream baking and transforms stay float32.
+  scene.traverse((object) => {
+    if (!object.isMesh) return;
+    for (const [attrKey, attribute] of Object.entries(object.geometry.attributes)) {
+      if (attribute.array instanceof Float32Array) continue;
+      const values = new Float32Array(attribute.count * attribute.itemSize);
+      for (let i = 0; i < attribute.count; i++)
+        for (let j = 0; j < attribute.itemSize; j++)
+          values[i * attribute.itemSize + j] = attribute.getComponent(i, j);
+      object.geometry.setAttribute(attrKey, new THREE.BufferAttribute(values, attribute.itemSize));
+    }
   });
-  return pending;
+  sources.set(key, scene);
+  // Also register default category alias when loading a baseline part ID (or vice versa)
+  for (const [cat, defId] of Object.entries(DEFAULT_PART_ID_BY_CATEGORY)) {
+    if (key === defId && !sources.has(cat)) sources.set(cat, scene);
+    if (key === cat && !sources.has(defId)) sources.set(defId, scene);
+  }
 }
-export const hasDetailedModels = () => sources.size === Object.keys(modelUrls).length;
+
+async function getSharedLoader(renderer) {
+  let entry = loaderByRenderer.get(renderer);
+  if (!entry) {
+    const { createFinalAssetLoader } = await import('./final-texture-loader.js');
+    entry = createFinalAssetLoader(renderer);
+    loaderByRenderer.set(renderer, entry);
+  }
+  return entry;
+}
+
+export function disposeSharedLoader(renderer) {
+  const entry = loaderByRenderer.get(renderer);
+  if (entry) {
+    entry.textures?.dispose?.();
+    loaderByRenderer.delete(renderer);
+  }
+}
+
+/**
+ * Dynamically loads ONLY the currently needed hardware SKU GLBs via `/api/assets/:id/model`
+ * with in-memory scene caching and in-flight request deduplication.
+ */
+export async function loadPartModels(renderer, partsInput = null) {
+  const partsList = Array.isArray(partsInput)
+    ? partsInput.filter(Boolean)
+    : partsInput && typeof partsInput === 'object'
+      ? Object.values(partsInput).filter(Boolean)
+      : Object.entries(DEFAULT_PART_ID_BY_CATEGORY).map(([cat, id]) => ({
+          id,
+          category: cat === 'coolerAio' ? 'cooler' : cat,
+        }));
+
+  const missing = partsList.filter((part) => part?.id && !sources.has(part.id));
+  if (missing.length === 0) return;
+
+  const { loader } = await getSharedLoader(renderer);
+
+  await Promise.all(
+    missing.map((part) => {
+      const key = part.id;
+      if (pendingLoads.has(key)) return pendingLoads.get(key);
+      const url = getAssetModelUrl(part);
+      const task = loader
+        .loadAsync(url)
+        .then((gltf) => {
+          registerDetailedModel(key, gltf.scene);
+        })
+        .finally(() => {
+          pendingLoads.delete(key);
+        });
+      pendingLoads.set(key, task);
+      return task;
+    }),
+  );
+}
+
+export const loadDetailedModels = (renderer, partsMap) => loadPartModels(renderer, partsMap);
+
+export const hasDetailedModels = (partsMap = null) => {
+  if (partsMap && typeof partsMap === 'object') {
+    return Object.values(partsMap)
+      .filter(Boolean)
+      .every((p) => sources.has(sourceKeyForPart(p)));
+  }
+  return Object.keys(modelUrls).every((k) => sources.has(k));
+};
+
 const mm = new THREE.Matrix4().makeScale(1000, 1000, 1000);
 const transform = (rotation = [0, 0, 0], position = [0, 0, 0]) =>
   new THREE.Matrix4()
@@ -43,15 +157,16 @@ const transform = (rotation = [0, 0, 0], position = [0, 0, 0]) =>
       new THREE.Vector3(1, 1, 1),
     )
     .multiply(mm);
+
 const matches = (object, name) => {
   for (let node = object; node; node = node.parent) if (node.name === name) return true;
   return false;
 };
 
 // Bake static geometry by material, never the interactive parent transforms.
-// Each instance owns its resources (shelf batching/ghost disposal cannot destroy another part).
-function bake(category, matrix = mm, include = null, exclude = []) {
-  const scene = sources.get(category);
+// Each instance owns its resources so disposal cannot destroy another part.
+function bake(key, matrix = mm, include = null, exclude = []) {
+  const scene = sources.get(key);
   if (!scene) return null;
   const group = new THREE.Group(),
     batches = new Map();
@@ -71,11 +186,25 @@ function bake(category, matrix = mm, include = null, exclude = []) {
       geometry.dispose();
       geometry = expanded;
     }
-    for (const key of Object.keys(geometry.attributes))
-      if (!['position', 'normal'].includes(key)) geometry.deleteAttribute(key);
-    if (!batches.has(source.uuid))
-      batches.set(source.uuid, { material: source.clone(), geometries: [] });
-    batches.get(source.uuid).geometries.push(geometry);
+    const textured = Object.values(source).some((value) => value?.isTexture);
+    for (const attrKey of Object.keys(geometry.attributes))
+      if (
+        ![
+          'position',
+          'normal',
+          ...(textured ? ['uv', 'uv1', 'tangent'] : []),
+          ...(source.vertexColors ? ['color'] : []),
+        ].includes(attrKey)
+      )
+        geometry.deleteAttribute(attrKey);
+    const batchKey = source.uuid + Object.keys(geometry.attributes).sort().join(',');
+    if (!batches.has(batchKey)) {
+      const material = source.clone();
+      for (const [property, value] of Object.entries(material))
+        if (value?.isTexture) material[property] = value.clone();
+      batches.set(batchKey, { material, geometries: [] });
+    }
+    batches.get(batchKey).geometries.push(geometry);
   });
   for (const { material, geometries } of batches.values()) {
     const mesh = new THREE.Mesh(mergeGeometries(geometries), material);
@@ -83,120 +212,121 @@ function bake(category, matrix = mm, include = null, exclude = []) {
     mesh.castShadow = mesh.receiveShadow = true;
     group.add(mesh);
   }
-  group.userData.detailedModel = category;
+  group.userData.detailedModel = key;
   return group;
 }
-function pivot(category, name, position) {
+
+function pivot(key, name, position) {
   const group = bake(
-    category,
+    key,
     new THREE.Matrix4().makeTranslation(...position.map((v) => -v)).multiply(mm),
     [name],
   );
+  if (!group) return new THREE.Group();
   group.position.set(...position);
   return group;
 }
-export function createDetailedBoard(part) {
-  if (!sources.has('motherboard')) return null;
-  const moving = [
-    'Socket_LoadPlate',
-    'Socket_Lever',
-    'PCIe_Latch_1',
-    'DIMM_Clip_A2',
-    'DIMM_Clip_B2',
-  ];
-  const group = bake('motherboard', mm, null, [
+
+function hasNamedNode(key, name) {
+  const scene = sources.get(key);
+  if (!scene) return false;
+  let found = false;
+  scene.traverse((o) => {
+    if (o.name === name) found = true;
+  });
+  return found;
+}
+
+export function getCaseMatrix(part = null) {
+  const { halfW, halfH } = resolveCaseAnchors(part);
+  return new THREE.Matrix4().set(0, 0, 1000, 0, -1000, 0, 0, halfW, 0, -1000, 0, halfH, 0, 0, 0, 1);
+}
+
+export function createDetailedBoard(part = null, { allLatches = false } = {}) {
+  const key = sourceKeyForPart(part, 'motherboard');
+  if (!sources.has(key)) return null;
+  const anchors = resolveBoardAnchors(part);
+  const slotCount = anchors.dimmX.length;
+  const dimmClips =
+    slotCount === 2
+      ? ['DIMM_Clip_A2', 'DIMM_Clip_B2']
+      : allLatches
+        ? ['DIMM_Clip_A1', 'DIMM_Clip_A2', 'DIMM_Clip_B1', 'DIMM_Clip_B2']
+        : ['DIMM_Clip_A2', 'DIMM_Clip_B2'];
+
+  const moving = ['Socket_LoadPlate', 'Socket_Lever', 'PCIe_Latch_1', ...dimmClips];
+  const group = bake(key, mm, null, [
     ...moving,
     'Cooler_Bracket_Upper',
     'Cooler_Bracket_Lower',
     'M2_Cover_1',
-    'PCIe_1',
-    ...(part?.id === 'board-a4'
-      ? ['AM5_Socket', 'IO_Shroud', 'Chipset_Armor', 'M2_Cover_2', 'M2_Cover_3']
-      : []),
-    ...(part?.id === 'board-large' ? ['Chipset_Armor'] : []),
+    'M2_Q_Latch_1',
   ]);
-  if (part?.id === 'board-a4') {
-    const socket = new THREE.Mesh(
-      new THREE.BoxGeometry(45, 3, 45),
-      new THREE.MeshStandardMaterial({ color: '#414449' }),
-    );
-    socket.position.set(7, 2, -62);
-    group.add(socket);
-    const holes = [];
-    for (let x = 0; x < 18; x++)
-      for (let z = 0; z < 18; z++)
-        holes.push(
-          new THREE.CylinderGeometry(0.6, 0.6, 0.12, 5).translate(
-            7 + (x - 8.5) * 2,
-            3.56,
-            -62 + (z - 8.5) * 2,
-          ),
-        );
-    group.add(
-      new THREE.Mesh(mergeGeometries(holes), new THREE.MeshBasicMaterial({ color: '#10151a' })),
-    );
-    holes.forEach((g) => g.dispose());
-  }
-  if (part?.id === 'board-large') {
-    for (const [size, position] of [
-      [
-        [68, 2, 305],
-        [-156, 0, 0],
-      ],
-      [
-        [94, 10, 90],
-        [-40, 7, 99],
-      ],
-      [
-        [38, 16, 90],
-        [-100, 9, -75],
-      ],
-    ]) {
-      const mesh = new THREE.Mesh(
-        new THREE.BoxGeometry(...size),
-        new THREE.MeshStandardMaterial({ color: part.color, metalness: 0.55, roughness: 0.45 }),
-      );
-      mesh.position.set(...position);
-      group.add(mesh);
-    }
-  }
   group.userData.partId = part?.id;
-  const cover = pivot('motherboard', moving[0], [7, 5, -96]);
-  if (part?.id === 'board-a4') cover.visible = false;
-  const lever = pivot('motherboard', moving[1], [38, 4, -95]);
-  const gpuLatch = pivot('motherboard', moving[2], [34, 4, 30]);
-  gpuLatch.position.x += 36;
-  group.add(
-    bake('motherboard', new THREE.Matrix4().makeTranslation(36, 0, 0).multiply(mm), ['PCIe_1']),
-  );
-  const latches = [75, 95].map((x, i) => [pivot('motherboard', moving[3 + i], [x, 4, 8])]);
+
+  const cover = pivot(key, moving[0], anchors.socketCoverPivot);
+  const lever = pivot(key, moving[1], anchors.socketLeverPivot);
+  const gpuLatch = pivot(key, moving[2], anchors.pcie1LatchPivot);
+  const latchCoords =
+    slotCount === 2
+      ? anchors.dimmX
+      : allLatches
+        ? anchors.dimmX
+        : [anchors.dimmX[1], anchors.dimmX[3]];
+  const latches = latchCoords.map((x, i) => [pivot(key, moving[3 + i], [x, 4, anchors.dimmClipZ])]);
   group.add(cover, lever, gpuLatch, ...latches.flat());
-  return { group, cover, lever, gpuLatch, latches };
+  return { group, cover, lever, gpuLatch, latches, anchors };
 }
-export function createDetailedCPU(part) {
-  if (part?.id === 'cpu-a4') return createSkuModel(part);
-  return bake('cpu', transform([0, 0, 0], [0, 0.66, 0]));
+
+export function createDetailedM2Cover(part = null) {
+  const key = sourceKeyForPart(part, 'motherboard');
+  if (!sources.has(key)) return null;
+  const anchors = resolveBoardAnchors(part);
+  if (!anchors.hasM2Cover || !hasNamedNode(key, 'M2_Cover_1')) return null;
+  const origin = anchors.m2CoverOrigin;
+  const group = bake(
+    key,
+    new THREE.Matrix4().makeTranslation(-origin[0], -origin[1], -origin[2]).multiply(mm),
+    ['M2_Cover_1'],
+  );
+  if (!group?.children.length) return null;
+  group.position.set(...origin);
+  return group;
 }
-export function createDetailedMemory(part) {
-  if (part?.id === 'ram-d4') return createSkuModel(part);
+
+export function createDetailedCPU(part = null) {
+  const key = sourceKeyForPart(part, 'cpu');
+  return bake(key, transform([0, 0, 0], [0, 0.66, 0]));
+}
+
+export function createDetailedMemory(part = null) {
+  const key = sourceKeyForPart(part, 'memory');
   // Original DIMM lies flat; stand it on the gold-contact edge along the board's Z axis.
-  return bake('memory', transform([Math.PI / 2, 0, Math.PI / 2], [0, 20.505, 3.45]));
+  return bake(key, transform([Math.PI / 2, 0, Math.PI / 2], [0, 20.505, 3.45]));
 }
+
 const coolerRotation = [0, Math.PI / 2, 0];
-export function createDetailedCooler(includeFans = true, part) {
-  if (part && isStockAvailable(part)) part = undefined;
-  if (!sources.has('cooler')) return null;
-  if (part?.specs?.height && includeFans) {
-    const model = createDetailedCooler(false, part);
-    for (const index of [0, 1]) {
-      const fan = createDetailedFan(index);
-      fan.position.set(index === 0 ? 68 : 0, index === 0 ? 53 : 31, 0);
-      model.add(fan);
+
+export function createDetailedCooler(includeFans = true, part = null) {
+  const key = sourceKeyForPart(part, 'cooler');
+  if (!sources.has(key)) return null;
+  const anchors = resolveCoolerAnchors(part);
+  if (!anchors.hasDetachableFans) {
+    const exclude = [
+      'cooler_AM5_Rail_1',
+      'cooler_AM5_Rail_-1',
+      'cooler_Spacer_1_27',
+      'cooler_Spacer_1_-27',
+      'cooler_Spacer_-1_27',
+      'cooler_Spacer_-1_-27',
+    ];
+    if (!includeFans) {
+      for (let i = 1; i <= Math.max(2, anchors.rotorCount); i++) exclude.push(`cooler_Rotor_${i}`);
     }
-    return model;
+    return bake(key, transform(coolerRotation), null, exclude);
   }
-  const model = bake(
-    'cooler',
+  return bake(
+    key,
     transform(coolerRotation),
     includeFans
       ? [
@@ -204,7 +334,9 @@ export function createDetailedCooler(includeFans = true, part) {
           'cooler_Coldplate',
           'cooler_Crossbar',
           'cooler_Fan_1',
+          'cooler_Rotor_1',
           'cooler_Fan_2',
+          'cooler_Rotor_2',
           'cooler_Wire_Clip_1_L',
           'cooler_Wire_Clip_1_R',
           'cooler_Wire_Clip_2_L',
@@ -212,36 +344,62 @@ export function createDetailedCooler(includeFans = true, part) {
         ]
       : ['cooler_Heatsink', 'cooler_Coldplate', 'cooler_Crossbar'],
   );
-  if (part?.specs?.height) {
-    // Keep the cold plate, fasteners and detachable fans at their calibrated anchors.
-    // Change the fin stack above them, instead of stretching mounting geometry.
-    const bounds = new THREE.Box3().setFromObject(model);
-    const height = part.specs.height;
-    model.traverse((o) => {
-      if (!o.isMesh) return;
-      const positions = o.geometry.attributes.position;
-      for (let i = 0; i < positions.count; i++) {
-        const y = positions.getY(i);
-        if (y > 100) positions.setY(i, 100 + ((y - 100) * (height - 100)) / (bounds.max.y - 100));
-      }
-      positions.needsUpdate = true;
-      o.geometry.computeVertexNormals();
-      o.geometry.computeBoundingBox();
-      o.geometry.computeBoundingSphere();
-    });
-    model.userData.partId = part.id;
-  }
-  return model;
 }
-export function createDetailedFan(index = 0) {
-  if (!sources.has('cooler')) return null;
+
+export function createDetailedAirCoolerRotors(part = null) {
+  const key = sourceKeyForPart(part, 'cooler');
+  if (!sources.has(key)) return [];
+  const anchors = resolveCoolerAnchors(part);
+  const rotors = [];
+  const mat = transform(coolerRotation);
+  for (let i = 1; i <= Math.max(2, anchors.rotorCount); i++) {
+    const raw = bake(key, mat, [`cooler_Rotor_${i}`]);
+    if (!raw?.children.length) continue;
+    const rb = new THREE.Box3().setFromObject(raw);
+    const center = rb.getCenter(new THREE.Vector3());
+    const rotor = new THREE.Group();
+    rotor.position.copy(center);
+    raw.position.sub(center);
+    rotor.add(raw);
+    rotors.push(rotor);
+  }
+  return rotors;
+}
+
+export function createDetailedFan(index = 0, { splitRotor = false, part = null } = {}) {
+  const key = sourceKeyForPart(part, 'cooler');
+  if (!sources.has(key)) return null;
+  const anchors = resolveCoolerAnchors(part);
+  if (!anchors.hasDetachableFans) return null;
   const offset = index === 0 ? 68 : 0;
-  const matrix = transform(coolerRotation, [-offset, -31, 0]);
-  const group = bake('cooler', matrix, [`cooler_Fan_${index + 1}`]);
+  const mat = transform(coolerRotation, [-offset, -31, 0]);
+  const group = bake(
+    key,
+    mat,
+    splitRotor
+      ? [`cooler_Fan_${index + 1}`]
+      : [`cooler_Fan_${index + 1}`, `cooler_Rotor_${index + 1}`],
+  );
+  if (!group?.children.length) return null;
+  if (splitRotor) {
+    const rotorRaw = bake(key, mat, [`cooler_Rotor_${index + 1}`]);
+    const rb = new THREE.Box3().setFromObject(rotorRaw);
+    if (!rb.isEmpty()) {
+      const center = rb.getCenter(new THREE.Vector3());
+      const rotor = new THREE.Group();
+      rotor.position.copy(center);
+      rotorRaw.position.sub(center);
+      rotor.add(rotorRaw);
+      group.add(rotor);
+      group.userData.rotor = rotor;
+    } else {
+      group.add(rotorRaw);
+    }
+  }
   const clips = new THREE.Group();
   for (const [i, side] of ['L', 'R'].entries()) {
     const z = i === 0 ? 60.5 : -60.5;
-    const hinge = bake('cooler', new THREE.Matrix4().makeTranslation(0, 0, -z).multiply(matrix), [
+    const hinge = bake(key, new THREE.Matrix4().makeTranslation(0, 0, -z).multiply(mat), [
       `cooler_Wire_Clip_${index + 1}_${side}`,
     ]);
     hinge.position.z = z;
@@ -251,79 +409,306 @@ export function createDetailedFan(index = 0) {
   group.userData.clips = clips;
   return group;
 }
-// Lay the case on its right side: rear faces -X, component side faces +Y.
-const caseMatrix = new THREE.Matrix4().set(
+
+// Calibrated AIO Pump Block (coldplate seated at y=0, ports facing +X)
+export function createDetailedAioPump(part = null) {
+  const key = sourceKeyForPart(
+    part || { id: 'cooler-aio', category: 'cooler', specs: { type: 'aio' } },
+    'coolerAio',
+  );
+  if (!sources.has(key)) return null;
+  const pumpMat = new THREE.Matrix4().makeTranslation(0, 0, -128).multiply(mm);
+  const group = bake(key, pumpMat, ['aio_Pump']);
+  if (!group?.children.length) return null;
+
+  let rotor = null;
+  const rotorRaw = bake(key, pumpMat, ['aio_Pump_Rotor']);
+  if (rotorRaw?.children.length) {
+    const rb = new THREE.Box3().setFromObject(rotorRaw);
+    const center = rb.getCenter(new THREE.Vector3());
+    rotor = new THREE.Group();
+    rotor.position.copy(center);
+    rotorRaw.position.sub(center);
+    rotor.add(rotorRaw);
+    group.add(rotor);
+  }
+
+  let rgbMat = null;
+  const rgbRaw = bake(key, pumpMat, ['aio_Pump_Rgb']);
+  if (rgbRaw?.children.length) {
+    rgbMat = new THREE.MeshBasicMaterial({
+      color: '#18e8ff',
+      transparent: true,
+      opacity: 0,
+      side: THREE.DoubleSide,
+    });
+    rgbRaw.traverse((o) => {
+      if (o.isMesh) {
+        o.material?.dispose?.();
+        o.material = rgbMat;
+        o.castShadow = false;
+        o.receiveShadow = false;
+      }
+    });
+    group.add(rgbRaw);
+  }
+
+  return { group, rotor, rgbMat };
+}
+
+// Calibrated AIO Radiator + 2x/3x Fans in chassisHolder space
+const aioRadChassisMatrix = new THREE.Matrix4().set(
+  1000,
+  0,
+  0,
+  0,
   0,
   0,
   1000,
   0,
-  -1000,
-  0,
-  0,
-  117.5,
   0,
   -1000,
   0,
-  245.75,
+  34,
   0,
   0,
   0,
   1,
 );
-export function createDetailedCase({ standoffs = true, slotCovers = true } = {}) {
+
+export function createDetailedAioRadiator(part = null) {
+  const effectivePart = part || { id: 'cooler-aio', category: 'cooler', specs: { type: 'aio' } };
+  const key = sourceKeyForPart(effectivePart, 'coolerAio');
+  if (!sources.has(key)) return null;
+  const anchors = resolveCoolerAnchors(effectivePart);
+  const group = bake(key, aioRadChassisMatrix, ['aio_Radiator']);
+  if (!group?.children.length) return null;
+
+  const radFans = [];
+  for (let idx = 1; idx <= anchors.fanCount; idx++) {
+    const frameRaw = bake(key, aioRadChassisMatrix, [`aio_Fan_${idx}`]);
+    const rotorRaw = bake(key, aioRadChassisMatrix, [`aio_Rotor_${idx}`]);
+    if (!frameRaw?.children.length || !rotorRaw?.children.length) continue;
+
+    const fb = new THREE.Box3().setFromObject(frameRaw);
+    const center = fb.getCenter(new THREE.Vector3());
+    const fanGroup = new THREE.Group();
+    fanGroup.position.copy(center);
+    frameRaw.position.sub(center);
+    fanGroup.add(frameRaw);
+
+    const rb = new THREE.Box3().setFromObject(rotorRaw);
+    const rotorCenter = rb.getCenter(new THREE.Vector3());
+    const rotor = new THREE.Group();
+    rotor.position.copy(rotorCenter).sub(center);
+    rotorRaw.position.sub(rotorCenter);
+    rotor.add(rotorRaw);
+    fanGroup.add(rotor);
+
+    let rgbMat = null;
+    const rgbRaw = bake(key, aioRadChassisMatrix, [`aio_Rgb_${idx}`]);
+    if (rgbRaw?.children.length) {
+      rgbRaw.position.sub(center);
+      rgbMat = new THREE.MeshBasicMaterial({
+        color: '#18e8ff',
+        transparent: true,
+        opacity: 0,
+        side: THREE.DoubleSide,
+      });
+      rgbRaw.traverse((o) => {
+        if (o.isMesh) {
+          o.material?.dispose?.();
+          o.material = rgbMat;
+          o.castShadow = false;
+          o.receiveShadow = false;
+        }
+      });
+      fanGroup.add(rgbRaw);
+    }
+
+    group.add(fanGroup);
+    radFans.push({ group: fanGroup, rotor, rgbMat, spinAxis: 'z' });
+  }
+
+  return { group, radFans };
+}
+
+export function createDetailedAioPreview(part = null) {
+  const key = sourceKeyForPart(
+    part || { id: 'cooler-aio', category: 'cooler', specs: { type: 'aio' } },
+    'coolerAio',
+  );
+  if (!sources.has(key)) return null;
+  return bake(key, mm);
+}
+
+export function createDetailedCase({
+  part = null,
+  standoffs = true,
+  slotCovers = true,
+  fans = true,
+} = {}) {
+  const key = sourceKeyForPart(part, 'case');
+  if (!sources.has(key)) return null;
+  const anchors = resolveCaseAnchors(part);
+  const cMat = getCaseMatrix(part);
   const exclude = [
     'case_Side_Glass',
+    'case_Side_Glass_Pane',
+    'case_Side_Glass_Frame',
     'case_Lead_POWER_SW',
     'case_Lead_USB3',
     'case_Lead_USB_C',
     'case_Lead_HD_AUDIO',
+    'case_Top_Fan_1',
+    'case_Top_Fan_2',
+    'case_Top_Fan_3',
+    'case_Top_Rotor_1',
+    'case_Top_Rotor_2',
+    'case_Top_Rotor_3',
+    'case_Top_Rgb_1',
+    'case_Top_Rgb_2',
+    'case_Top_Rgb_3',
   ];
-  if (!standoffs)
+  if (!fans) {
+    exclude.push(
+      'case_Front_Fan_1',
+      'case_Front_Fan_2',
+      'case_Front_Fan_3',
+      'case_Front_Rotor_1',
+      'case_Front_Rotor_2',
+      'case_Front_Rotor_3',
+      'case_Front_Rgb_1',
+      'case_Front_Rgb_2',
+      'case_Front_Rgb_3',
+      'case_Rear_Fan',
+      'case_Rear_Rotor',
+      'case_Rear_Rgb',
+    );
+  }
+  if (!standoffs) {
     for (let row = 0; row < 3; row++)
       for (let col = 0; col < 3; col++) exclude.push(`case_Standoff_${row}_${col}`);
-  if (!slotCovers)
-    exclude.push(
-      'case_Slot_Cover_1',
-      'case_Slot_Cover_2',
-      'case_Slot_Cover_3',
-      'case_Slot_Cover_4',
-    );
-  return bake('case', caseMatrix, null, exclude);
-}
-export function createDetailedPanel() {
-  return bake('case', new THREE.Matrix4().makeTranslation(0, -232, 55).multiply(caseMatrix), [
-    'case_Side_Glass',
-  ]);
-}
-export function createDetailedStock(part) {
-  // The single delivered set uses its original GLBs, not generated SKU variants.
-  if (isStockAvailable(part)) part = { category: part.category };
-  const sku = sources.has(part.category) ? createSkuModel(part) : null;
-  if (sku) {
-    // SKU shells differ; standardized interfaces keep the calibrated installation anchors.
-    if (part.category === 'gpu') {
-      sku.add(bake('gpu', transform([0, 0, 0], [0, 37.5, 0]), ['gpu_PCB_gold', 'gpu_IO_Bracket']));
-      for (const { x, y, z, radius } of sku.userData.fanPositions) {
-        const fan = bake('gpu', mm, ['gpu_Fan_1']);
-        const bounds = new THREE.Box3().setFromObject(fan),
-          center = bounds.getCenter(new THREE.Vector3());
-        const size = bounds.getSize(new THREE.Vector3());
-        const scale = (radius * 2) / Math.max(size.x, size.z);
-        for (const mesh of fan.children) {
-          mesh.geometry.translate(-center.x, -bounds.min.y, -center.z).scale(scale, scale, scale);
-          if (mesh.material.color.getHexString() !== 'ffffff') continue;
-          mesh.material.color.set(part.color);
-        }
-        fan.position.set(x, y, z);
-        sku.add(fan);
-      }
-    }
-    if (part.category === 'storage')
-      sku.add(
-        bake('storage', transform([0, 0, 0], [0, 1.1, 0]), ['ssd_Body_pcb', 'ssd_Body_gold']),
-      );
-    return sku;
   }
+  if (!slotCovers) {
+    for (const grp of anchors.slotCoverGroups) exclude.push(...grp.names);
+  }
+  return bake(key, cMat, null, exclude);
+}
+
+export function createDetailedPanel(part = null) {
+  const key = sourceKeyForPart(part, 'case');
+  if (!sources.has(key)) return null;
+  const anchors = resolveCaseAnchors(part);
+  const { y, z } = anchors.panelPivot;
+  const panelMat = new THREE.Matrix4().makeTranslation(0, -y, -z).multiply(getCaseMatrix(part));
+  const frame = bake(key, panelMat, ['case_Side_Glass_Frame']);
+  const pane = bake(key, panelMat, ['case_Side_Glass_Pane']);
+  if (!frame?.children.length && !pane?.children.length) return new THREE.Group();
+  const group = new THREE.Group();
+  if (frame?.children.length) {
+    frame.name = 'case_Side_Glass_Frame';
+    group.add(frame);
+  }
+  if (pane?.children.length) {
+    pane.name = 'case_Side_Glass_Pane';
+    pane.traverse((o) => {
+      if (o.isMesh) o.userData.isGlassPane = true;
+    });
+    group.add(pane);
+  }
+  return group;
+}
+
+export function createDetailedCaseFan(kind, index = 0, part = null) {
+  const key = sourceKeyForPart(part, 'case');
+  if (!sources.has(key)) return null;
+  const cMat = getCaseMatrix(part);
+  const cfg =
+    kind === 'front'
+      ? {
+          frame: `case_Front_Fan_${index + 1}`,
+          rotor: `case_Front_Rotor_${index + 1}`,
+          rgb: `case_Front_Rgb_${index + 1}`,
+          spinAxis: 'x',
+        }
+      : kind === 'rear'
+        ? { frame: 'case_Rear_Fan', rotor: 'case_Rear_Rotor', rgb: 'case_Rear_Rgb', spinAxis: 'x' }
+        : {
+            frame: `case_Top_Fan_${index + 1}`,
+            rotor: `case_Top_Rotor_${index + 1}`,
+            rgb: `case_Top_Rgb_${index + 1}`,
+            spinAxis: 'z',
+          };
+
+  const frameRaw = bake(key, cMat, [cfg.frame]);
+  const rotorRaw = bake(key, cMat, [cfg.rotor]);
+  if (!frameRaw?.children.length || !rotorRaw?.children.length) return null;
+
+  const fullBounds = new THREE.Box3().setFromObject(frameRaw);
+  const center = fullBounds.getCenter(new THREE.Vector3());
+
+  const group = new THREE.Group();
+  group.position.copy(center);
+  frameRaw.position.sub(center);
+  group.add(frameRaw);
+
+  const rotorBounds = new THREE.Box3().setFromObject(rotorRaw);
+  const rotorCenter = rotorBounds.getCenter(new THREE.Vector3());
+  const rotor = new THREE.Group();
+  rotor.position.copy(rotorCenter).sub(center);
+  rotorRaw.position.sub(rotorCenter);
+  rotor.add(rotorRaw);
+  group.add(rotor);
+
+  let rgbMat = null;
+  if (cfg.rgb) {
+    const rgbRaw = bake(key, cMat, [cfg.rgb]);
+    if (rgbRaw?.children.length) {
+      rgbRaw.position.sub(center);
+      rgbMat = new THREE.MeshBasicMaterial({
+        color: '#18e8ff',
+        transparent: true,
+        opacity: 0,
+        side: THREE.DoubleSide,
+      });
+      rgbRaw.traverse((o) => {
+        if (o.isMesh) {
+          o.material?.dispose?.();
+          o.material = rgbMat;
+          o.castShadow = false;
+          o.receiveShadow = false;
+        }
+      });
+      group.add(rgbRaw);
+    }
+  }
+
+  return { group, rotor, rgbMat, spinAxis: cfg.spinAxis, installedPos: center.clone() };
+}
+
+export function createDetailedGpuRotors(part = null) {
+  const key = sourceKeyForPart(part, 'gpu');
+  if (!sources.has(key)) return [];
+  const anchors = resolveGpuAnchors(part);
+  const gpuMat = transform([0, 0, 0], [0, 37.5, 0]);
+  const rotors = [];
+  for (let idx = 1; idx <= Math.max(3, anchors.rotorCount); idx++) {
+    const raw = bake(key, gpuMat, [`gpu_Rotor_${idx}`]);
+    if (!raw?.children.length) continue;
+    const rb = new THREE.Box3().setFromObject(raw);
+    const center = rb.getCenter(new THREE.Vector3());
+    const pivotGroup = new THREE.Group();
+    pivotGroup.position.copy(center);
+    raw.position.sub(center);
+    pivotGroup.add(raw);
+    rotors.push(pivotGroup);
+  }
+  return rotors;
+}
+
+export function createDetailedStock(part) {
+  if (!part) return null;
   switch (part.category) {
     case 'motherboard':
       return createDetailedBoard(part)?.group;
@@ -332,16 +717,25 @@ export function createDetailedStock(part) {
     case 'memory':
       return createDetailedMemory(part);
     case 'cooler':
-      return createDetailedCooler(true, part);
+      return part.id === 'cooler-aio' || part.specs?.type === 'aio'
+        ? createDetailedAioPreview(part)
+        : createDetailedCooler(true, part);
     case 'case':
-      return createDetailedCase();
+      return createDetailedCase({ part });
     case 'storage':
-      return bake('storage', transform([0, 0, 0], [0, 1.1, 0]));
-    case 'gpu':
-      return bake('gpu', transform([0, 0, 0], [0, 37.5, 0]));
+      return bake(sourceKeyForPart(part, 'storage'), transform([0, 0, 0], [0, 1.1, 0]));
+    case 'gpu': {
+      const key = sourceKeyForPart(part, 'gpu');
+      return bake(
+        key,
+        transform([0, 0, 0], [0, 37.5, 0]),
+        null,
+        part.excludeBlades ? ['gpu_Fan_Blades', 'gpu_Rotor_1', 'gpu_Rotor_2', 'gpu_Rotor_3'] : [],
+      );
+    }
     case 'psu':
       return bake(
-        'psu',
+        sourceKeyForPart(part, 'psu'),
         new THREE.Matrix4().set(0, 0, 1000, 0, -1000, 0, 0, 75, 0, -1000, 0, 0, 0, 0, 0, 1),
       );
     default:
@@ -349,34 +743,46 @@ export function createDetailedStock(part) {
   }
 }
 
-export function createDetailedSlotCover(index = 0) {
-  if (!sources.has('case')) return null;
-  // The existing two removal actions each carry a pair of adjacent cover plates.
-  const group = bake('case', caseMatrix, [
-    `case_Slot_Cover_${index * 2 + 1}`,
-    `case_Slot_Cover_${index * 2 + 2}`,
-  ]);
+export function createDetailedSlotCover(index = 0, part = null) {
+  const key = sourceKeyForPart(part, 'case');
+  if (!sources.has(key)) return null;
+  const anchors = resolveCaseAnchors(part);
+  const spec = anchors.slotCoverGroups[index];
+  if (!spec) return null;
+  const group = bake(key, getCaseMatrix(part), spec.names);
+  if (!group?.children.length) return null;
   const bounds = new THREE.Box3().setFromObject(group);
   const center = bounds.getCenter(new THREE.Vector3());
   for (const mesh of group.children) mesh.geometry.translate(-center.x, -bounds.min.y, -center.z);
+  group.userData.installedPos = [center.x, bounds.min.y, center.z];
   return group;
 }
 
-export function createDetailedMount(stock = false) {
-  if (!hasDetailedModels()) return null;
+export function createDetailedMount(stock = false, part = null) {
   if (stock) {
-    const excluded = [];
-    sources.get('motherboard').traverse((object) => {
+    const key = sourceKeyForPart(part, 'motherboard');
+    if (!sources.has(key)) return null;
+    const anchors = resolveBoardAnchors(part);
+    const excluded = [
+      'Cooler_Bracket_Upper_1',
+      'Cooler_Bracket_Upper_2',
+      'Cooler_Bracket_Upper_3',
+      'Cooler_Bracket_Upper_4',
+    ];
+    sources.get(key).traverse((object) => {
       if (object.name.startsWith('Bracket_Screw_Upper')) excluded.push(object.name);
     });
+    const [cx, , cz] = anchors.cpu;
     return bake(
-      'motherboard',
-      new THREE.Matrix4().makeTranslation(-7, -1, 110).multiply(mm),
+      key,
+      new THREE.Matrix4().makeTranslation(-cx, -1, -(cz - 48)).multiply(mm),
       ['Cooler_Bracket_Upper'],
       excluded,
     );
   }
-  return bake('cooler', transform(coolerRotation, [0, 0, 45]), [
+  const key = sourceKeyForPart(part, 'cooler');
+  if (!sources.has(key)) return null;
+  return bake(key, transform(coolerRotation, [0, 0, 45]), [
     'cooler_AM5_Rail_1',
     'cooler_Spacer_1_27',
     'cooler_Spacer_1_-27',
